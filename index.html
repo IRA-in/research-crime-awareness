@@ -1,0 +1,738 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Crime Awareness</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101010;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+header {
+  background: #080808;
+  padding: 17px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #292929;
+}
+
+.logo {
+  font-size: 16px;
+  font-weight: bold;
+  color: #e50914;
+  letter-spacing: .3px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #181818;
+  padding: 14px 4px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #333;
+}
+
+nav button {
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 12px;
+  padding: 5px 3px;
+}
+
+nav button:active {
+  color: #e50914;
+}
+
+.hero {
+  padding: 35px 20px;
+  min-height: 230px;
+  background:
+    linear-gradient(90deg, #080808 5%, #260000 65%, #600000);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero h1 {
+  font-size: 27px;
+  line-height: 1.2;
+  margin: 8px 0;
+}
+
+.hero p {
+  color: #ddd;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 330px;
+}
+
+.redbtn {
+  background: #e50914;
+  color: white;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  width: fit-content;
+}
+
+.section {
+  padding: 15px;
+  margin-bottom: 5px;
+}
+
+.section h2 {
+  font-size: 19px;
+  border-left: 4px solid #e50914;
+  padding-left: 10px;
+  margin-bottom: 15px;
+}
+
+.cards {
+  display: flex;
+  gap: 13px;
+  overflow-x: auto;
+  padding: 5px 0 18px;
+  scrollbar-width: thin;
+}
+
+.card {
+  min-width: 165px;
+  width: 165px;
+  background: #202020;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+.card:active {
+  transform: scale(.97);
+}
+
+.card img {
+  width: 100%;
+  height: 105px;
+  object-fit: cover;
+  display: block;
+}
+
+.card h3 {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 0 10px;
+  margin: 9px 0 12px;
+}
+
+.playlist {
+  min-width: 175px;
+  width: 175px;
+  background: #202020;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.playlist img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+}
+
+.playlist h3 {
+  font-size: 13px;
+  padding: 0 10px;
+}
+
+.article {
+  background: #202020;
+  margin: 12px 0;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 3px solid #e50914;
+}
+
+.article a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.article p {
+  color: #bbb;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #555;
+  border-radius: 7px;
+  background: #222;
+  color: white;
+  font-size: 15px;
+}
+
+#searchBox {
+  padding: 15px;
+}
+
+.status {
+  color: #bbb;
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+footer {
+  background: #080808;
+  text-align: center;
+  padding: 24px 15px;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+#player {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 20;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+#player button {
+  background: #e50914;
+  color: white;
+  border: 0;
+  padding: 11px 20px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+#player iframe {
+  width: 100%;
+  height: 230px;
+  border: 0;
+}
+
+@media (max-width: 360px) {
+  .logo {
+    font-size: 13px;
+  }
+
+  nav button {
+    font-size: 11px;
+  }
+
+  .card {
+    min-width: 145px;
+    width: 145px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">RESEARCH CRIME AWARENESS</div>
+ <span>⚖️</span>
+</header>
+
+<nav>
+ <button onclick="home()">Home</button>
+ <button onclick="videos()">Videos</button>
+ <button onclick="playlists()">Playlists</button>
+ <button onclick="articles()">Articles</button>
+ <button onclick="searchPage()">Search</button>
+</nav>
+
+<div class="hero">
+ <h1>Research Crime Awareness</h1>
+ <p>Crime Awareness, Research Reports, Documentary Videos और जरूरी जानकारी।</p>
+ <button class="redbtn" onclick="videos()">Explore Videos</button>
+</div>
+
+<div id="searchBox" style="display:none">
+ <input id="searchInput" placeholder="वीडियो या लेख खोजें..." oninput="doSearch()">
+ <div id="searchResults"></div>
+</div>
+
+<main id="content">
+
+ <section class="section">
+  <h2>Featured Videos</h2>
+  <div class="cards" id="featured"></div>
+ </section>
+
+ <section class="section">
+  <h2>Latest Videos</h2>
+  <div class="cards" id="allVideos"></div>
+  <div class="status" id="videoStatus">YouTube वीडियो लोड हो रहे हैं...</div>
+  <button class="redbtn" id="moreVideos" onclick="loadMoreVideos()" style="display:none">Load More Videos</button>
+ </section>
+
+ <section class="section">
+  <h2>YouTube Playlists</h2>
+  <div class="cards" id="playlistList"></div>
+  <div class="status" id="playlistStatus">Playlists लोड हो रही हैं...</div>
+ </section>
+
+ <section class="section">
+  <h2>Latest Articles</h2>
+  <div id="articlesList">Blogger लेख लोड हो रहे हैं...</div>
+ </section>
+
+</main>
+
+<div id="player">
+ <button onclick="closePlayer()">✕ Close</button>
+ <div id="videoFrame"></div>
+ <h3 id="videoTitle"></h3>
+</div>
+
+<footer>
+ Research Crime Awareness<br>
+ Knowledge • Research • Awareness
+</footer>
+
+<script>
+
+/* =================================
+   YOUTUBE API SETTINGS
+================================= */
+
+const API_KEY = "AIzaSyBan2YJ_1iQTBMu8F7lZpyg6z6aB2G4hxs";
+
+const CHANNEL_ID = "UCd-AhmH9gB_cN8Wr1TEYNWA";
+
+let videosData = [];
+let playlistsData = [];
+let videoPageToken = "";
+let uploadsPlaylistId = "";
+let loadingVideos = false;
+let loadingPlaylists = false;
+
+const API = "https://www.googleapis.com/youtube/v3/";
+
+/* =================================
+   YOUTUBE API REQUEST
+================================= */
+
+async function apiRequest(endpoint,params={}) {
+ const query = new URLSearchParams({
+  ...params,
+  key:API_KEY
+ });
+
+ const response = await fetch(API+endpoint+"?"+query);
+ const data = await response.json();
+
+ if(!response.ok){
+  throw new Error(data.error?.message || "YouTube API error");
+ }
+
+ return data;
+}
+
+/* =================================
+   LOAD CHANNEL UPLOADS PLAYLIST
+================================= */
+
+async function loadChannel(){
+
+ if(API_KEY === "PASTE_YOUR_API_KEY_HERE"){
+  document.getElementById("videoStatus").textContent =
+  "पहले कोड में अपनी YouTube API Key डालें।";
+  document.getElementById("playlistStatus").textContent =
+  "API Key अभी नहीं डाली गई है।";
+  return;
+ }
+
+ try{
+  const data = await apiRequest("channels",{
+   part:"contentDetails",
+   id:CHANNEL_ID
+  });
+
+  if(!data.items || !data.items.length){
+   throw new Error("YouTube चैनल नहीं मिला।");
+  }
+
+  uploadsPlaylistId =
+  data.items[0].contentDetails.relatedPlaylists.uploads;
+
+  loadMoreVideos();
+  loadPlaylists();
+
+ }catch(error){
+  document.getElementById("videoStatus").textContent =
+  "YouTube Error: "+error.message;
+  document.getElementById("playlistStatus").textContent =
+  "Playlists लोड नहीं हो सकीं।";
+ }
+}
+
+/* =================================
+   LOAD ALL CHANNEL VIDEOS
+================================= */
+
+async function loadMoreVideos(){
+
+ if(!uploadsPlaylistId || loadingVideos) return;
+
+ loadingVideos=true;
+
+ const button=document.getElementById("moreVideos");
+ button.disabled=true;
+ button.textContent="Loading...";
+
+ try{
+
+  const params={
+   part:"snippet,contentDetails",
+   playlistId:uploadsPlaylistId,
+   maxResults:50
+  };
+
+  if(videoPageToken) params.pageToken=videoPageToken;
+
+  const data=await apiRequest("playlistItems",params);
+
+  const newVideos=(data.items || []).map(item=>({
+   id:item.contentDetails.videoId,
+   title:item.snippet.title,
+   image:item.snippet.thumbnails.medium?.url ||
+         item.snippet.thumbnails.default?.url ||
+         "",
+   date:item.snippet.publishedAt
+  }));
+
+  videosData.push(...newVideos);
+  videoPageToken=data.nextPageToken || "";
+
+  renderVideos();
+
+  document.getElementById("videoStatus").textContent =
+  videosData.length+" वीडियो लोड हुए।";
+
+  button.style.display=videoPageToken?"block":"none";
+
+ }catch(error){
+  document.getElementById("videoStatus").textContent =
+  "वीडियो लोड नहीं हुए: "+error.message;
+ }
+
+ loadingVideos=false;
+ button.disabled=false;
+ button.textContent="Load More Videos";
+}
+
+/* =================================
+   SHOW VIDEOS
+================================= */
+
+function makeVideoCard(video){
+
+ const card=document.createElement("div");
+ card.className="card";
+
+ const img=document.createElement("img");
+ img.src=video.image;
+ img.alt=video.title;
+
+ const title=document.createElement("h3");
+ title.textContent=video.title;
+
+ card.append(img,title);
+ card.onclick=()=>playVideo(video);
+
+ return card;
+}
+
+function renderVideos(){
+
+ const all=document.getElementById("allVideos");
+ const featured=document.getElementById("featured");
+
+ all.replaceChildren();
+ featured.replaceChildren();
+
+ videosData.forEach((video,index)=>{
+
+  const card=makeVideoCard(video);
+  all.append(card);
+
+  if(index<5){
+   featured.append(makeVideoCard(video));
+  }
+
+ });
+}
+
+/* =================================
+   VIDEO PLAYER
+================================= */
+
+function playVideo(video){
+
+ document.getElementById("videoTitle").textContent=video.title;
+
+ document.getElementById("videoFrame").innerHTML=
+ '<iframe src="https://www.youtube-nocookie.com/embed/'+
+ encodeURIComponent(video.id)+
+ '?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+
+ document.getElementById("player").style.display="block";
+}
+
+function closePlayer(){
+ document.getElementById("player").style.display="none";
+ document.getElementById("videoFrame").replaceChildren();
+}
+
+/* =================================
+   LOAD CHANNEL PLAYLISTS
+================================= */
+
+async function loadPlaylists(){
+
+ if(loadingPlaylists) return;
+ loadingPlaylists=true;
+
+ try{
+
+  let token="";
+  let all=[];
+
+  do{
+
+   const params={
+    part:"snippet,contentDetails",
+    channelId:CHANNEL_ID,
+    maxResults:50
+   };
+
+   if(token) params.pageToken=token;
+
+   const data=await apiRequest("playlists",params);
+
+   all.push(...(data.items || []));
+   token=data.nextPageToken || "";
+
+  }while(token);
+
+  playlistsData=all;
+  renderPlaylists();
+
+  document.getElementById("playlistStatus").textContent =
+  playlistsData.length+" Playlists मिलीं।";
+
+ }catch(error){
+  document.getElementById("playlistStatus").textContent =
+  "Playlist Error: "+error.message;
+ }
+
+ loadingPlaylists=false;
+}
+
+function renderPlaylists(){
+
+ const list=document.getElementById("playlistList");
+ list.replaceChildren();
+
+ playlistsData.forEach(p=>{
+
+  const card=document.createElement("div");
+  card.className="playlist";
+
+  const img=document.createElement("img");
+  img.src=p.snippet.thumbnails.medium?.url ||
+          p.snippet.thumbnails.default?.url || "";
+
+  const title=document.createElement("h3");
+  title.textContent=p.snippet.title;
+
+  card.append(img,title);
+
+  card.onclick=()=>{
+
+   document.getElementById("videoTitle").textContent=p.snippet.title;
+
+   document.getElementById("videoFrame").innerHTML=
+   '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+
+   encodeURIComponent(p.id)+
+   '" allowfullscreen></iframe>';
+
+   document.getElementById("player").style.display="block";
+  };
+
+  list.append(card);
+
+ });
+}
+
+/* =================================
+   BLOGGER ARTICLES
+================================= */
+
+function bloggerCallback(data){
+
+ const list=document.getElementById("articlesList");
+ list.replaceChildren();
+
+ const entries=data.feed?.entry || [];
+
+ if(entries.length===0){
+  list.textContent="अभी कोई लेख उपलब्ध नहीं है।";
+  return;
+ }
+
+ entries.forEach(entry=>{
+
+  const box=document.createElement("div");
+  box.className="article";
+
+  const link=document.createElement("a");
+  link.textContent=entry.title?.$t || "Untitled Article";
+
+  const href=entry.link?.find(x=>x.rel==="alternate");
+
+  if(href){
+   link.href=href.href;
+   link.target="_blank";
+   link.rel="noopener noreferrer";
+  }
+
+  const desc=document.createElement("p");
+  desc.textContent=entry.summary
+   ? entry.summary.$t.replace(/<[^>]*>/g,"").slice(0,180)
+   : "";
+
+  box.append(link,desc);
+  list.append(box);
+
+ });
+
+}
+
+const feed=document.createElement("script");
+
+feed.src=
+"https://researchcrimeawareness.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=19&callback=bloggerCallback";
+
+feed.onerror=()=>{
+ document.getElementById("articlesList").textContent=
+ "Blogger लेख लोड नहीं हो पाए। इंटरनेट कनेक्शन जाँचें।";
+};
+
+document.body.appendChild(feed);
+
+/* =================================
+   NAVIGATION
+================================= */
+
+function home(){
+ document.getElementById("searchBox").style.display="none";
+ document.getElementById("content").style.display="block";
+ window.scrollTo(0,0);
+}
+
+function videos(){
+ home();
+ document.getElementById("allVideos").scrollIntoView({behavior:"smooth"});
+}
+
+function playlists(){
+ home();
+ document.getElementById("playlistList").scrollIntoView({behavior:"smooth"});
+}
+
+function articles(){
+ home();
+ document.getElementById("articlesList").scrollIntoView({behavior:"smooth"});
+}
+
+function searchPage(){
+ home();
+ document.getElementById("searchBox").style.display="block";
+ document.getElementById("searchInput").focus();
+}
+
+/* =================================
+   SEARCH
+================================= */
+
+function doSearch(){
+
+ const q=document.getElementById("searchInput").value.toLowerCase().trim();
+ const result=document.getElementById("searchResults");
+
+ result.replaceChildren();
+
+ if(!q) return;
+
+ const matchingVideos=videosData.filter(v=>v.title.toLowerCase().includes(q));
+
+ const heading=document.createElement("h3");
+ heading.textContent="Videos";
+ result.append(heading);
+
+ if(!matchingVideos.length){
+  const p=document.createElement("p");
+  p.textContent="कोई वीडियो नहीं मिला।";
+  result.append(p);
+ }else{
+  matchingVideos.forEach(v=>result.append(makeVideoCard(v)));
+ }
+
+ const playlistHeading=document.createElement("h3");
+ playlistHeading.textContent="Playlists";
+ result.append(playlistHeading);
+
+ playlistsData.filter(p=>p.snippet.title.toLowerCase().includes(q))
+ .forEach(p=>{
+  const item=document.createElement("div");
+  item.className="article";
+  item.textContent=p.snippet.title;
+  item.onclick=()=>{
+   document.getElementById("videoTitle").textContent=p.snippet.title;
+   document.getElementById("videoFrame").innerHTML=
+   '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+
+   encodeURIComponent(p.id)+'" allowfullscreen></iframe>';
+   document.getElementById("player").style.display="block";
+  };
+  result.append(item);
+ });
+
+}
+
+/* =================================
+   START APP
+================================= */
+
+loadChannel();
+
+</script>
+</body>
+</html>
