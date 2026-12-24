@@ -478,5 +478,18 @@ function doSearch(){
 /* ================= START ================= */
 loadChannel();
 </script>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(
+      "/research-crime-awareness/service-worker.js"
+    ).then(() => {
+      console.log("PWA Service Worker Registered");
+    }).catch((error) => {
+      console.log("Service Worker Error:", error);
+    });
+  });
+}
+ </script>
 </body>
 </html>
