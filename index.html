@@ -534,4 +534,119 @@ function renderAdminItems(){
 async function sendComment(){
  if(!currentUser||!db||!activeVideoId)return;
  const text=document.getElementById("commentText").value.trim();
- if(
+ if(!text)return;
+ try{
+  await db.collection("comments").add({
+   uid:currentUser.uid,
+   name:currentUser.displayName||currentUser.email,
+   text,videoId:activeVideoId,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  document.getElementById("commentText").value="";
+  loadVideoComments(activeVideoId);
+  loadPublicComments();
+ }catch(e){alert("Comment नहीं भेजा गया: "+e.message)}
+}
+
+async function loadVideoComments(id){
+ const area=document.getElementById("videoComments");
+ area.textContent="Comments लोड हो रहे हैं...";
+ if(!db){area.textContent="Comments के लिए इंटरनेट जरूरी है।";return}
+ try{
+  const snap=await db.collection("comments").where("videoId","==",id).get();
+  area.replaceChildren();
+  snap.forEach(doc=>{
+   const d=doc.data(),box=document.createElement("div");
+   box.className="comment";
+   const name=document.createElement("b");name.textContent=d.name||"User";
+   const p=document.createElement("p");p.textContent=d.text||"";
+   box.append(name,p);area.append(box);
+  });
+  if(!snap.size)area.textContent="अभी कोई Comment नहीं है।";
+ }catch(e){area.textContent="Comments लोड नहीं हुए।"}
+}
+
+async function loadPublicComments(){
+ if(!db)return;
+ const area=document.getElementById("publicComments");
+ try{
+  const snap=await db.collection("comments").orderBy("createdAt","desc").limit(20).get();
+  area.replaceChildren();
+  snap.forEach(doc=>{
+   const d=doc.data(),box=document.createElement("div");
+   box.className="comment";
+   const name=document.createElement("b");name.textContent=d.name||"User";
+   const p=document.createElement("p");p.textContent=d.text||"";
+   box.append(name,p);area.append(box);
+  });
+  if(!snap.size)area.textContent="अभी कोई टिप्पणी नहीं है।";
+ }catch(e){area.textContent="Comments उपलब्ध नहीं हैं।"}
+ }
+
+/* NAVIGATION AND SEARCH */
+function home(){
+ document.getElementById("searchBox").classList.add("hidden");
+ document.getElementById("content").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+function videos(){
+ home();
+ document.getElementById("allVideos").scrollIntoView({behavior:"smooth"});
+}
+function playlists(){
+ home();
+ document.getElementById("playlistList").scrollIntoView({behavior:"smooth"});
+}
+function articles(){
+ home();
+ document.getElementById("articlesList").scrollIntoView({behavior:"smooth"});
+    }
+ function searchPage(){
+ document.getElementById("content").classList.add("hidden");
+ document.getElementById("searchBox").classList.remove("hidden");
+ document.getElementById("searchInput").focus();
+}
+function doSearch(){
+ const q=document.getElementById("searchInput").value.toLowerCase();
+ const results=document.getElementById("searchResults");
+ results.replaceChildren();
+ const items=[
+  ...videosData.map(v=>({title:v.title,type:"Video",action:()=>playVideo(v)})),
+  ...playlistsData.map(p=>({title:p.snippet.title,type:"Playlist",action:()=>openPlaylist(p)})),
+  ...JSON.parse(localStorage.getItem("ira_articles")||"[]").map(a=>({title:a.title,type:"Article",url:a.url}))
+ ];
+ items.filter(x=>x.title.toLowerCase().includes(q)).forEach(x=>{
+  const
+   p=document.createElement("p");
+  const b=document.createElement("b");b.textContent=x.type+": ";
+  p.append(b,document.createTextNode(x.title));
+  if(x.action)p.onclick=x.action;
+  if(x.url){p.style.cursor="pointer";p.onclick=()=>window.open(x.url,"_blank")}
+  results.append(p);
+ });
+ if(!results.childNodes.length)results.textContent="कोई परिणाम नहीं मिला।";
+}
+
+/* STARTUP */
+loadOffline();
+
+if(navigator.onLine){
+ loadChannel();
+ loadBlogger();
+}
+
+window.addEventListener("online",()=>{
+ loadChannel();
+ loadBlogger();
+});
+ if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./service-worker.js")
+   .then(reg=>reg.update())
+   .catch(e=>console.log("Service Worker:",e));
+ });
+}
+</script>
+</body>
+</html>
+
