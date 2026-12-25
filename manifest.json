@@ -1,6 +1,6 @@
 {
-  "name": "Research Crime Awareness",
-  "short_name": "Crime Awareness",
+  "name": "Insight Research Association",
+  "short_name": "IRA",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -10,14 +10,16 @@
   "theme_color": "#1e293b",
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "ira-pwa-icon-new-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "ira-pwa-icon-new-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
