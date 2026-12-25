@@ -8,104 +8,90 @@
 <link rel="manifest" href="manifest.json">
 
 <style>
+
 *{box-sizing:border-box}
 body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
 button{cursor:pointer}
-.app{min-height:100vh}
 .sidebar{
- position:fixed;left:0;top:0;bottom:0;width:210px;
- background:linear-gradient(90deg,#050505,#101010);
- padding:25px 15px;z-index:20;display:flex;flex-direction:column;
- border-right:1px solid #242424
+ position:fixed;inset:0 auto 0 0;width:190px;
+ background:#080808;padding:28px 15px;z-index:20;
+ border-right:1px solid #222
 }
-.brand{font-size:19px;font-weight:bold;color:#e50914;line-height:1.4;margin-bottom:45px}
-.brand small{display:block;color:#aaa;font-size:10px;letter-spacing:2px}
+.brand{font-size:32px;font-weight:900;color:#e50914;margin:15px 12px 45px}
+.brand small{display:block;font-size:12px;color:#aaa;margin-top:8px;letter-spacing:1px}
 .menu button{
- display:block;width:100%;text-align:left;background:transparent;
- border:0;color:#aaa;padding:15px 12px;margin:4px 0;
- font-size:15px;border-radius:6px
+ display:block;width:100%;text-align:left;
+ background:transparent;border:0;color:#aaa;
+ padding:16px 12px;margin:5px 0;font-size:15px;
+ border-radius:5px
 }
-.menu button.active,.menu button:hover{background:#292929;color:white;border-left:3px solid #e50914}
-.sidebar-footer{margin-top:auto;color:#777;font-size:11px;line-height:1.6}
-.main{margin-left:210px;min-height:100vh}
+.menu button.active,.menu button:hover{
+ color:white;background:#252525;border-left:3px solid #e50914
+}
+.sidebar-footer{position:absolute;bottom:20px;color:#777;font-size:11px}
+.main{margin-left:190px;min-height:100vh}
 .topbar{
  height:65px;display:flex;align-items:center;justify-content:space-between;
- padding:0 30px;background:#090909eF;position:sticky;top:0;z-index:10;
- border-bottom:1px solid #222
+ padding:0 30px;background:#090909;position:sticky;top:0;z-index:10
 }
-.topbar-title{font-size:14px;color:#ddd;letter-spacing:1px}
-.account-btn{background:#e50914;color:#fff;border:0;padding:9px 16px;border-radius:4px}
+.topbar-title{color:#ddd;font-size:13px;letter-spacing:1px}
+.account-btn,.primary-btn{background:#e50914;color:white;border:0;padding:12px 20px;border-radius:4px}
 section{display:none;padding:0 30px 40px}
 section.active{display:block}
 .hero{
- height:430px;position:relative;margin:0 -30px 35px;
- padding:45px;display:flex;align-items:flex-end;
+ min-height:470px;margin:0 -30px 35px;padding:45px;
+ display:flex;align-items:flex-end;
  background:
  linear-gradient(0deg,#080808 0%,transparent 75%),
- linear-gradient(90deg,#080808 0%,#08080899 42%,transparent 100%),
- linear-gradient(120deg,#501014,#202020 60%,#090909);
+ linear-gradient(90deg,#080808 0%,transparent 100%),
+ linear-gradient(120deg,#521014,#202020 60%,#080808);
 }
-.hero-content{max-width:580px}
-.eyebrow{color:#ff333d;font-size:12px;font-weight:bold;letter-spacing:3px}
-.hero h1{font-size:42px;line-height:1.1;margin:12px 0}
-.hero p{color:#ddd;line-height:1.6;font-size:15px}
-.primary-btn{background:#e50914;color:white;border:0;padding:13px 22px;border-radius:4px;font-size:14px;font-weight:bold}
-.secondary-btn{background:#444;color:white;border:0;padding:13px 20px;border-radius:4px;margin-left:8px}
-.row-title{font-size:20px;margin:25px 0 13px}
-.shelf{display:flex;gap:14px;overflow-x:auto;padding:5px 2px 20px;scrollbar-width:thin}
+.hero-content{max-width:600px}
+.hero h1{font-size:45px;margin:12px 0}
+.hero p{color:#ddd;line-height:1.6}
+.secondary-btn{background:#444;color:white;border:0;padding:12px 20px;border-radius:4px;margin-left:8px}
+.row-title{font-size:21px;margin:25px 0 14px}
+.shelf{display:flex;gap:15px;overflow-x:auto;padding:8px 5px 22px}
 .card{
- flex:0 0 210px;background:#171717;border-radius:7px;overflow:hidden;
- transition:transform .2s;cursor:pointer
+ flex:0 0 220px;background:#171717;border-radius:6px;
+ overflow:hidden;cursor:pointer;transition:transform .2s
 }
 .card:hover,.card:focus{transform:scale(1.06);outline:2px solid white}
-.card img{width:100%;height:125px;object-fit:cover;display:block;background:#292929}
-.card-info{padding:11px;font-size:13px;line-height:1.4}
-.card-info p{color:#999;font-size:11px;margin:6px 0 0}
+.card img{width:100%;height:130px;object-fit:cover;display:block}
+.card-info{padding:12px;font-size:13px}
 .video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
 .video-grid .card{width:100%;min-width:0}
 .page-heading{font-size:25px;margin:30px 0 20px}
-input{width:100%;max-width:450px;padding:13px;background:#202020;color:#fff;border:1px solid #444;border-radius:5px;margin:8px 0}
+input{width:100%;max-width:450px;padding:13px;background:#202020;color:white;border:1px solid #444;border-radius:5px;margin:8px 0}
 .action{background:#333;color:white;border:0;padding:11px 15px;border-radius:5px;margin:5px}
 .hidden{display:none!important}
-#player{width:100%;max-width:950px;aspect-ratio:16/9;margin:20px auto;background:#000}
+#player{width:100%;max-width:950px;aspect-ratio:16/9;margin:20px auto}
 #player iframe{width:100%;height:100%}
-.article-card{flex:0 0 240px;min-height:125px;padding:16px;background:#191919;border-radius:7px;cursor:pointer}
-.article-card h3{font-size:15px;line-height:1.5}
-.article-card p{font-size:11px;color:#999}
-.mobile-head{display:none}
+.article-card{flex:0 0 240px;padding:16px;background:#191919;border-radius:7px}
 @media(max-width:850px){
- .sidebar{width:165px;padding:18px 9px}
- .main{margin-left:165px}
- .brand{font-size:16px}
- .menu button{font-size:13px;padding:13px 8px}
+ .sidebar{width:155px}
+ .main{margin-left:155px}
  .video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hero{height:340px;padding:25px}
- .hero h1{font-size:30px}
- section{padding-left:18px;padding-right:18px}
- .hero{margin-left:-18px;margin-right:-18px}
- .topbar{padding:0 18px}
+ .hero{min-height:350px}
+ .hero h1{font-size:32px}
 }
 @media(max-width:560px){
- .sidebar{width:100%;height:62px;top:auto;bottom:0;left:0;right:0;
-  padding:0 5px;display:block;border-right:0;border-top:1px solid #333;
-  background:#101010}
+ .sidebar{inset:auto 0 0;width:100%;height:62px;padding:0;background:#111}
  .brand,.sidebar-footer{display:none}
- .menu{display:flex;justify-content:space-around;height:100%;align-items:center}
- .menu button{font-size:10px;text-align:center;padding:10px 4px;margin:0;flex:1}
- .menu button.active{border-left:0;border-top:2px solid #e50914;background:#222}
+ .menu{display:flex;height:100%;align-items:center}
+ .menu button{font-size:10px;text-align:center;padding:12px 3px;margin:0}
+ .menu button.active{border-left:0;border-top:2px solid #e50914}
  .main{margin-left:0;padding-bottom:65px}
  .topbar{height:52px;padding:0 14px}
  section{padding:0 14px 30px}
- .hero{height:310px;margin:0 -14px 25px;padding:20px}
- .hero h1{font-size:27px}
- .hero p{font-size:13px}
- .row-title{font-size:17px}
- .card{flex-basis:155px}
- .card img{height:95px}
+ .hero{min-height:320px;margin:0 -14px 25px;padding:20px}
+ .hero h1{font-size:28px}
+ .card{flex-basis:160px}
+ .card img{height:100px}
  .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .secondary-btn{margin:8px 0 0}
- .page-heading{font-size:22px}
+ .row-title{font-size:18px}
 }
+ 
 </style>
 </head>
 
