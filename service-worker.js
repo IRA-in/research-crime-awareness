@@ -1,9 +1,11 @@
-const CACHE_NAME = "ira-app-v2";
+const CACHE_NAME = "ira-app-v3";
+
+const APP_URL = self.registration.scope;
 
 const FILES_TO_CACHE = [
-  "/research-crime-awareness/",
-  "/research-crime-awareness/index.html",
-  "/research-crime-awareness/manifest.json"
+  APP_URL,
+  new URL("index.html", APP_URL).href,
+  new URL("manifest.json", APP_URL).href
 ];
 
 self.addEventListener("install", (event) => {
@@ -35,31 +37,28 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return;
 
+  if (event.request.mode === "navigate") {
+    event.respondWith(
+      fetch(event.request).catch(async () => {
+        return await caches.match(
+          new URL("index.html", APP_URL).href
+        );
+      })
+    );
+    return;
+  }
+
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) =>
-            cache.put(event.request, copy)
-          );
-        }
-        return response;
-      })
-      .catch(async () => {
-        const cached = await caches.match(event.request);
-        if (cached) return cached;
-
-        if (event.request.mode === "navigate") {
-          return (
-            await caches.match("/research-crime-awareness/index.html")
-          );
-        }
-
-        return new Response("Offline", {
-          status: 503,
-          statusText: "Offline"
-        });
-      })
+    fetch(event.request).then((response) => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) =>
+          cache.put(event.request, copy)
+        );
+      }
+      return response;
+    }).catch(async () => {
+      return await caches.match(event.request);
+    })
   );
 });
