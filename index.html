@@ -3,206 +3,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>Research Crime Awareness</title>
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="IRA – Crime Research Awareness">
 <link rel="manifest" href="manifest.json">
-
+<title>IRA – Crime Research Awareness</title>
 <style>
-
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
-button{cursor:pointer}
-.sidebar{
- position:fixed;inset:0 auto 0 0;width:190px;
- background:#080808;padding:28px 15px;z-index:20;
- border-right:1px solid #222
-}
-.brand{font-size:32px;font-weight:900;color:#e50914;margin:15px 12px 45px}
-.brand small{display:block;font-size:12px;color:#aaa;margin-top:8px;letter-spacing:1px}
-.menu button{
- display:block;width:100%;text-align:left;
- background:transparent;border:0;color:#aaa;
- padding:16px 12px;margin:5px 0;font-size:15px;
- border-radius:5px
-}
-.menu button.active,.menu button:hover{
- color:white;background:#252525;border-left:3px solid #e50914
-}
-.sidebar-footer{position:absolute;bottom:20px;color:#777;font-size:11px}
-.main{margin-left:190px;min-height:100vh}
-.topbar{
- height:65px;display:flex;align-items:center;justify-content:space-between;
- padding:0 30px;background:#090909;position:sticky;top:0;z-index:10
-}
-.topbar-title{color:#ddd;font-size:13px;letter-spacing:1px}
-.account-btn,.primary-btn{background:#e50914;color:white;border:0;padding:12px 20px;border-radius:4px}
-section{display:none;padding:0 30px 40px}
-section.active{display:block}
-.hero{
- min-height:470px;margin:0 -30px 35px;padding:45px;
- display:flex;align-items:flex-end;
- background:
- linear-gradient(0deg,#080808 0%,transparent 75%),
- linear-gradient(90deg,#080808 0%,transparent 100%),
- linear-gradient(120deg,#521014,#202020 60%,#080808);
-}
-.hero-content{max-width:600px}
-.hero h1{font-size:45px;margin:12px 0}
-.hero p{color:#ddd;line-height:1.6}
-.secondary-btn{background:#444;color:white;border:0;padding:12px 20px;border-radius:4px;margin-left:8px}
-.row-title{font-size:21px;margin:25px 0 14px}
-.shelf{display:flex;gap:15px;overflow-x:auto;padding:8px 5px 22px}
-.card{
- flex:0 0 220px;background:#171717;border-radius:6px;
- overflow:hidden;cursor:pointer;transition:transform .2s
-}
-.card:hover,.card:focus{transform:scale(1.06);outline:2px solid white}
-.card img{width:100%;height:130px;object-fit:cover;display:block}
-.card-info{padding:12px;font-size:13px}
-.video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.video-grid .card{width:100%;min-width:0}
-.page-heading{font-size:25px;margin:30px 0 20px}
-input{width:100%;max-width:450px;padding:13px;background:#202020;color:white;border:1px solid #444;border-radius:5px;margin:8px 0}
-.action{background:#333;color:white;border:0;padding:11px 15px;border-radius:5px;margin:5px}
+body{margin:0;background:#080b18;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
+a{color:inherit}
+header{background:#080b18;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26314b;gap:10px;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.brandmark{width:42px;height:42px;object-fit:contain;border-radius:50%;margin-right:10px;vertical-align:middle}
+.logo{font-size:18px;font-weight:900;color:#fff;letter-spacing:1px}
+.logo small{display:block;color:#8fa9d9;font-size:10px;letter-spacing:2px;margin-top:4px}
+nav{display:flex;justify-content:space-around;align-items:center;background:#10182a;padding:12px 4px;position:sticky;top:60px;z-index:10;border-bottom:1px solid #26314b;gap:2px;overflow-x:auto}
+nav button{background:none;border:0;color:#d8e1f4;font-size:12px;padding:9px 8px;white-space:nowrap;border-radius:7px}
+nav button:active,nav button:hover{color:#fff;background:#273b63}
+.hero{padding:48px 24px;min-height:390px;background:linear-gradient(90deg,rgba(4,8,18,.98),rgba(4,8,18,.66),rgba(4,8,18,.12)),linear-gradient(0deg,#080b18,transparent 65%),linear-gradient(120deg,#14284b,#080b18 65%);display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid #253451}
+.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.08;margin:8px 0;max-width:700px}
+.hero .eyebrow{color:#9db8ee;letter-spacing:3px;font-size:11px;font-weight:bold}
+.hero p{color:#ddd;font-size:14px;line-height:1.6;max-width:330px}
+.redbtn{background:#e50914;color:white;border:0;padding:12px 20px;border-radius:5px;font-weight:bold;width:fit-content;cursor:pointer}
+.graybtn{background:#333;color:#fff;border:1px solid #555;padding:10px 14px;border-radius:5px;cursor:pointer}
+.section{padding:18px 20px;margin-bottom:5px}
+.section h2{font-size:19px;border-left:4px solid #e50914;padding-left:10px;margin-bottom:15px}
+.cards{display:flex;gap:13px;overflow-x:auto;padding:5px 0 18px;scrollbar-width:thin}
+.card,.playlist{min-width:190px;width:190px;background:#141e32;border:1px solid #273956;border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .2s}
+.card:active{transform:scale(.97)}
+.card img,.playlist img{width:100%;height:125px;object-fit:cover;display:block}
+.card:hover,.playlist:hover{transform:scale(1.035)}
+.card h3,.playlist h3{font-size:13px;line-height:1.5;padding:0 10px;margin:9px 0 12px}
+.playlist{min-width:175px;width:175px}
+.playlist img{height:110px}
+.article{background:#141e32;margin:12px 0;padding:15px;border-radius:8px;border:1px solid #273956;border-left:3px solid #7899d6}
+.article a{color:white;text-decoration:none;font-weight:bold;font-size:15px;line-height:1.5}
+.article p{color:#bbb;font-size:13px;line-height:1.6}
+input,textarea{width:100%;padding:12px;border:1px solid #555;border-radius:7px;background:#222;color:white;font-size:15px;margin:5px 0 10px}
+textarea{min-height:90px;resize:vertical}
+#searchBox{padding:15px}
+.status{color:#bbb;font-size:13px;padding:8px 0}
+footer{background:#050812;text-align:center;padding:28px 15px;color:#aab8d0;font-size:12px;line-height:1.9;border-top:1px solid #26314b}
+#player{display:none;position:fixed;inset:0;background:#000;z-index:30;padding:15px;overflow-y:auto}
+#player button{background:#e50914;color:white;border:0;padding:11px 20px;border-radius:5px;margin-bottom:15px}
+#player iframe{width:100%;height:230px;border:0}
+.panel{background:#191919;border:1px solid #333;border-radius:9px;padding:15px;margin:15px}
+.panel h2,.panel h3{margin-top:0}
+.rowbtn{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.small{font-size:12px;color:#aaa}
 .hidden{display:none!important}
-#player{width:100%;max-width:950px;aspect-ratio:16/9;margin:20px auto}
-#player iframe{width:100%;height:100%}
-.article-card{flex:0 0 240px;padding:16px;background:#191919;border-radius:7px}
-@media(max-width:850px){
- .sidebar{width:155px}
- .main{margin-left:155px}
- .video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hero{min-height:350px}
- .hero h1{font-size:32px}
+.item-actions{display:flex;gap:8px;margin-top:10px}
+.comment{border-top:1px solid #333;padding:10px 0}
+#authArea{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:360px){
+.logo{font-size:13px}
+nav button{font-size:11px}
+.card{min-width:145px;width:145px}
 }
-@media(max-width:560px){
- .sidebar{inset:auto 0 0;width:100%;height:62px;padding:0;background:#111}
- .brand,.sidebar-footer{display:none}
- .menu{display:flex;height:100%;align-items:center}
- .menu button{font-size:10px;text-align:center;padding:12px 3px;margin:0}
- .menu button.active{border-left:0;border-top:2px solid #e50914}
- .main{margin-left:0;padding-bottom:65px}
- .topbar{height:52px;padding:0 14px}
- section{padding:0 14px 30px}
- .hero{min-height:320px;margin:0 -14px 25px;padding:20px}
- .hero h1{font-size:28px}
- .card{flex-basis:160px}
- .card img{height:100px}
- .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .row-title{font-size:18px}
-}
- 
 </style>
 </head>
-
 <body>
-<div class="app">
 
-<aside class="sidebar">
- <div class="brand">IRA
-  <small>RESEARCH CRIME AWARENESS</small>
- <div class="brand">IRA
-  <small>Insight Research Association</small>
+<header>
+ <div class="logo">
+  <img class="brandmark" src="./ira-logo.png" alt="IRA Logo" onerror="this.style.display='none'">
+  IRA
+  <small>INSIGHT RESEARCH ASSOCIATION</small>
  </div>
+ <div id="authArea">
+  <span class="small" id="authStatus">Guest</span>
+  <button class="graybtn" id="loginOpen" onclick="showAuth()">Login</button>
+  <button class="graybtn hidden" id="logoutBtn" onclick="logoutUser()">Logout</button>
  </div>
- <div class="menu">
-  <button class="active" onclick="showPage('home',this)">⌂ Home</button>
-  <button onclick="showPage('videos',this)">▶ Videos</button>
-  <button onclick="showPage('playlists',this)">▤ Playlists</button>
-  <button onclick="showPage('articles',this)">▣ Articles</button>
-  <button onclick="showPage('search',this)">⌕ Search</button>
-  <button onclick="showPage('account',this)">♙ Account</button>
- </div>
+ <span>⚖️</span>
+</header>
 
-</aside>
+<nav>
+ <button onclick="home()">⌂ Home</button>
+ <button onclick="videos()">▶ Videos</button>
+ <button onclick="playlists()">▤ Playlists</button>
+ <button onclick="articles()">▣ Blog</button>
+ <button onclick="document.getElementById('podcast').scrollIntoView({behavior:'smooth'})">🎙 Podcast</button>
+ <button onclick="document.getElementById('community').scrollIntoView({behavior:'smooth'})">Community</button>
+ <button onclick="searchPage()">⌕ Search</button>
+ <button onclick="showAuth()">Account</button>
+</nav>
 
-<main class="main">
- <div class="topbar">
-  <div class="topbar-title">IRA – Crime Research Awareness</div>
-  <button class="account-btn" onclick="showPage('account')">Account</button>
- </div>
-
- <section id="home" class="active">
-  <div class="hero">
-   <div class="hero-content">
-    <div class="eyebrow">IRA</div>
-<h1>Crime Research Awareness</h1>
-    <p>Crime Awareness, Research Reports और जरूरी जानकारी। तथ्य, दस्तावेज़ और जागरूकता पर आधारित सामग्री।</p>
-    <button class="primary-btn" onclick="showPage('videos')">▶ Explore Videos</button>
-    <button class="secondary-btn" onclick="showPage('articles')">Articles</button>
-   </div>
-  </div>
-
-  <h2 class="row-title">Latest Videos</h2>
-  <div id="homeVideos" class="shelf">वीडियो लोड हो रहे हैं...</div>
-
-  <h2 class="row-title">Research Playlists</h2>
-  <div id="homePlaylists" class="shelf">Playlists लोड हो रही हैं...</div>
-
-  <h2 class="row-title">Latest Articles</h2>
-  <div id="homeArticles" class="shelf">Articles लोड हो रहे हैं...</div>
- </section>
-
- <section id="videos">
-  <h2 class="page-heading">All Videos</h2>
-  <div id="videoList" class="video-grid">वीडियो लोड हो रहे हैं...</div>
-  <button class="action" onclick="loadMoreVideos()">Load More</button>
-  <div id="player"></div>
- </section>
-
- <section id="playlists">
-  <h2 class="page-heading">Playlists</h2>
-  <div id="playlistList" class="video-grid">Playlists लोड हो रही हैं...</div>
- </section>
-
- <section id="articles">
-  <h2 class="page-heading">Research Articles</h2>
-  <div id="articleList" class="video-grid">Articles लोड हो रहे हैं...</div>
- </section>
-
- <section id="search">
-  <h2 class="page-heading">Search</h2>
-  <input id="searchInput" placeholder="वीडियो या आर्टिकल खोजें..." oninput="searchContent()">
-  <div id="searchResults" class="video-grid"></div>
- </section>
-
- <section id="account">
-  <h2 class="page-heading">Account</h2>
-  <div id="authArea">
-   <input id="email" type="email" placeholder="Email">
-   <input id="password" type="password" placeholder="Password">
-   <br>
-   <button class="primary-btn" onclick="login()">Login</button>
-   <button class="action" onclick="register()">Create Account</button>
-   <button class="action" onclick="resetPassword()">Forgot Password</button>
-   <p id="authMessage"></p>
-  </div>
-  <div id="userArea" class="hidden">
-   <p id="userEmail"></p>
-   <button class="action" onclick="logout()">Logout</button>
-  </div>
-  <div id="adminPanel" class="hidden">
-   <h2>Admin Panel</h2>
-   <h3>Admin Video जोड़ें</h3>
-   <input id="adminVideoTitle" placeholder="Video Title">
-   <input id="adminVideoUrl" placeholder="YouTube Video URL">
-   <button class="primary-btn" onclick="saveAdminVideo()">Save Video</button>
-   <h3>Admin Article जोड़ें</h3>
-   <input id="adminArticleTitle" placeholder="Article Title">
-   <input id="adminArticleUrl" placeholder="Article URL">
-   <button class="primary-btn" onclick="saveAdminArticle()">Save Article</button>
-   <h3>Saved Admin Content</h3>
-   <div id="adminItems"></div>
-  </div>
- </section>
-</main>
+<div class="hero">
+ <div class="eyebrow">IRA – CRIME RESEARCH AWARENESS</div>
+ <h1>Research. Awareness. Knowledge.</h1>
+ <p>अपराध जागरूकता, रिसर्च रिपोर्ट, डॉक्यूमेंट्री और जरूरी जानकारी।</p>
+ <button class="redbtn" onclick="videos()">Explore Videos</button>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<section class="panel hidden" id="authPanel">
+ <h2 id="authHeading">Login</h2>
+ <input id="authName" class="hidden" placeholder="आपका नाम">
+ <input id="authEmail" type="email" placeholder="Email address">
+ <input id="authPassword" type="password" placeholder="Password">
+ <div class="rowbtn">
+  <button class="redbtn" onclick="submitAuth()">Login</button>
+  <button class="graybtn" onclick="toggleAuthMode()">Signup</button>
+  <button class="graybtn" onclick="hideAuth()">Close</button>
+ </div>
+ <p class="small" id="authMessage">Admin और सामान्य यूज़र अपने ईमेल से Login कर सकते हैं।</p>
+</section>
+
+<section class="panel hidden" id="adminPanel">
+ <h2>Admin Panel</h2>
+ <p class="small">यह पैनल केवल Admin ईमेल से Login होने पर खुलेगा।</p>
+ <h3>वीडियो जोड़ें</h3>
+ <input id="adminVideoTitle" placeholder="वीडियो का शीर्षक">
+ <input id="adminVideoUrl" placeholder="YouTube Video URL या Video ID">
+ <div class="rowbtn">
+  <button class="redbtn" onclick="saveAdminVideo()">वीडियो जोड़ें</button>
+ </div>
+ <h3>लेख जोड़ें</h3>
+ <input id="adminArticleTitle" placeholder="लेख का शीर्षक">
+ <input id="adminArticleUrl" placeholder="लेख का लिंक (URL)">
+ <textarea id="adminArticleSummary" placeholder="लेख का संक्षिप्त विवरण"></textarea>
+ <div class="rowbtn">
+  <button class="redbtn" onclick="saveAdminArticle()">लेख जोड़ें</button>
+ </div>
+ <p class="status" id="adminStatus"></p>
+ <h3>Admin द्वारा जोड़े गए वीडियो</h3>
+ <div id="adminVideos"></div>
+ <h3>Admin द्वारा जोड़े गए लेख</h3>
+ <div id="adminArticles"></div>
+</section>
+
+<div id="searchBox" class="hidden">
+ <input id="searchInput" placeholder="वीडियो, प्लेलिस्ट या लेख खोजें..." oninput="doSearch()">
+ <div id="searchResults"></div>
+</div>
+
+<main id="content">
+ <section class="section">
+  <h2>Featured Videos</h2>
+  <div class="cards" id="featured"></div>
+ </section>
+
+ <section class="section">
+  <h2>Latest Videos</h2>
+  <div class="cards" id="allVideos"></div>
+  <div class="status" id="videoStatus">YouTube वीडियो लोड हो रहे हैं...</div>
+  <button class="redbtn" id="moreVideos" onclick="loadMoreVideos()" style="display:none">Load More Videos</button>
+ </section>
+
+ <section class="section">
+  <h2>YouTube Playlists</h2>
+  <div class="cards" id="playlistList"></div>
+  <div class="status" id="playlistStatus">Playlists लोड हो रही हैं...</div>
+ </section>
+
+ <section class="section">
+  <h2>Latest Articles</h2>
+  <div id="articlesList">Blogger लेख लोड हो रहे हैं...</div>
+  <div id="firebaseArticles"></div>
+ </section>
+
+ <section class="section" id="podcast">
+  <h2>🎙 Live Podcast</h2>
+  <div class="article">
+   <strong>IRA Live Podcast</strong>
+   <p>Live discussions, research conversations और पुराने episodes। Live प्रसारण उपलब्ध होने पर YouTube पर देखें।</p>
+   <a href="https://www.youtube.com/channel/UCd-AhmH9gB_cN8Wr1TEYNWA/live" target="_blank" rel="noopener">▶ Watch YouTube Live</a>
+  </div>
+ </section>
+
+ <section class="section" id="community">
+  <h2>Extra / Community</h2>
+  <div class="cards">
+   <div class="article">
+    <a href="https://www.reddit.com/u/COTRUTHFOUNDATION/" target="_blank" rel="noopener">Reddit</a>
+    <p>COTRUTHFOUNDATION</p>
+   </div>
+   <div class="article">
+    <a href="https://researchcrimesinsight.quora.com/" target="_blank" rel="noopener">Quora</a>
+    <p>Research Crimes Insight</p>
+   </div>
+   <div class="article">
+    <a href="https://www.facebook.com/crimeresearchawareness" target="_blank" rel="noopener">Facebook</a>
+    <p>Research Crime Awareness</p>
+   </div>
+   <div class="article">
+    <a href="https://www.linkedin.com/in/sweta-singh-00a17a413" target="_blank" rel="noopener">LinkedIn</a>
+    <p>Sweta Singh</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="about">
+  <h2>About & Legal</h2>
+  <div class="cards">
+   <a class="article" href="https://researchcrimeawareness.blogspot.com/" target="_blank" rel="noopener">About Us</a>
+   <a class="article" href="https://researchcrimeawareness.blogspot.com/" target="_blank" rel="noopener">Terms & Conditions</a>
+   <a class="article" href="https://researchcrimeawareness.blogspot.com/" target="_blank" rel="noopener">Privacy Policy</a>
+   <a class="article" href="https://researchcrimeawareness.blogspot.com/" target="_blank" rel="noopener">Disclaimer</a>
+  </div>
+  <p class="small">मौजूदा Blogger पेजों के सीधे URL मिलने पर अलग-अलग लिंक अपडेट करें।</p>
+ </section>
+
+ <section class="section">
+  <h2>Community Comments</h2>
+  <div id="publicComments" class="small">Comments लोड हो रहे हैं...</div>
+ </section>
+</main>
+
+<div id="player">
+ <button onclick="closePlayer()">✕ Close</button>
+ <div id="videoFrame"></div>
+ <h3 id="videoTitle"></h3>
+ <section class="panel">
+  <h3>Comment</h3>
+  <div id="commentLoginHint" class="small">Comment करने के लिए Login करें।</div>
+  <textarea id="commentText" placeholder="अपनी टिप्पणी लिखें..." disabled></textarea>
+  <button class="redbtn" id="commentSend" onclick="sendComment()" disabled>Comment भेजें</button>
+  <div id="videoComments"></div>
+ </section>
+</div>
+
+<footer>
+ IRA – Insight Research Association<br>
+ Crime Research Awareness<br>
+ <a href="#about">About Us</a> ·
+ <a href="#about">Terms</a> ·
+ <a href="#about">Privacy</a> ·
+ <a href="#about">Disclaimer</a><br>
+ Knowledge • Research • Awareness
+</footer>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
 <script>
+/* FIREBASE SETTINGS */
 const firebaseConfig = {
  apiKey: "AIzaSyAG6c4J3pi1_hpKS7Xo1DueI_yR6-UvdpM",
  authDomain: "ira-crime-research.firebaseapp.com",
@@ -211,250 +245,900 @@ const firebaseConfig = {
  messagingSenderId: "336612283549",
  appId: "1:336612283549:web:b001ec877b3f3761f53074"
 };
-const ADMIN_EMAIL="crimeresearch996@gmail.com";
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const db=firebase.firestore();
 
-const API_KEY="AIzaSyBan2YJ_1iQTBMu8F7lZpyg6z6aB2G4hxs";
-const CHANNEL_ID="UCd-AhmH9gB_cN8Wr1TEYNWA";
-const API="https://www.googleapis.com/youtube/v3/";
+const ADMIN_EMAIL = "crimeresearch996@gmail.com";
 
-let videos=[];
-let playlists=[];
-let articles=[];
-let nextPageToken="";
+let auth = null;
+let db = null;
+let currentUser = null;
+let isAdmin = false;
+let authMode = "login";
 
-function showPage(page,btn){
- document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
- document.getElementById(page).classList.add("active");
- document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
- if(btn) btn.classList.add("active");
+try {
+ firebase.initializeApp(firebaseConfig);
+ auth = firebase.auth();
+ db = firebase.firestore();
+
+ auth.onAuthStateChanged(async user => {
+  currentUser = user;
+  isAdmin = !!user && (user.email || "").toLowerCase() === ADMIN_EMAIL;
+
+  updateAuthUI();
+
+  if (isAdmin) {
+   document.getElementById("adminPanel").classList.remove("hidden");
+   loadAdminItems();
+  } else {
+   document.getElementById("adminPanel").classList.add("hidden");
+  }
+
+  updateCommentControls();
+  loadPublicComments();
+ });
+
+} catch(e) {
+ console.error(e);
+}
+
+/* YOUTUBE SETTINGS */
+const API_KEY = "AIzaSyBan2YJ_1iQTBMu8F7lZpyg6z6aB2G4hxs";
+const CHANNEL_ID = "UCd-AhmH9gB_cN8Wr1TEYNWA";
+const API = "https://www.googleapis.com/youtube/v3/";
+
+let videosData = [];
+let playlistsData = [];
+let videoPageToken = "";
+let uploadsPlaylistId = "";
+let loadingVideos = false;
+let loadingPlaylists = false;
+let activeVideoId = "";
+let adminVideoCache = [];
+let adminArticleCache = [];
+
+async function apiRequest(endpoint, params = {}) {
+ const query = new URLSearchParams({...params, key:API_KEY});
+ const response = await fetch(API + endpoint + "?" + query);
+ const data = await response.json();
+
+ if (!response.ok) {
+  throw new Error(data.error?.message || "YouTube API error");
+ }
+
+ return data;
+}
+
+async function loadChannel() {
+ try {
+  const data = await apiRequest("channels", {
+   part:"contentDetails",
+   id:CHANNEL_ID
+  });
+
+  if (!data.items || !data.items.length) {
+   throw new Error("YouTube चैनल नहीं मिला।");
+  }
+
+  uploadsPlaylistId = data.items[0].contentDetails.relatedPlaylists.uploads;
+
+  loadMoreVideos();
+  loadPlaylists();
+
+ } catch(error) {
+  document.getElementById("videoStatus").textContent =
+   "YouTube Error: " + error.message;
+
+  document.getElementById("playlistStatus").textContent =
+   "Playlists लोड नहीं हो सकीं।";
+ }
+}
+
+async function loadMoreVideos() {
+ if (!uploadsPlaylistId || loadingVideos) return;
+
+ loadingVideos = true;
+
+ const button = document.getElementById("moreVideos");
+ button.disabled = true;
+ button.textContent = "Loading...";
+
+ try {
+  const params = {
+   part:"snippet,contentDetails",
+   playlistId:uploadsPlaylistId,
+   maxResults:50
+  };
+
+  if (videoPageToken) {
+   params.pageToken = videoPageToken;
+  }
+
+  const data = await apiRequest("playlistItems", params);
+
+  const newVideos = (data.items || []).map(item => ({
+   id:item.contentDetails.videoId,
+   title:item.snippet.title,
+   image:item.snippet.thumbnails.medium?.url ||
+         item.snippet.thumbnails.default?.url || "",
+   date:item.snippet.publishedAt,
+   source:"youtube"
+  }));
+
+  videosData.push(...newVideos);
+  videoPageToken = data.nextPageToken || "";
+
+  renderVideos();
+
+  document.getElementById("videoStatus").textContent =
+   videosData.length + " वीडियो लोड हुए।";
+
+  button.style.display = videoPageToken ? "block" : "none";
+
+ } catch(error) {
+  document.getElementById("videoStatus").textContent =
+   "वीडियो लोड नहीं हुए: " + error.message;
+ }
+
+ loadingVideos = false;
+ button.disabled = false;
+ button.textContent = "Load More Videos";
+}
+
+function makeVideoCard(video) {
+ const card = document.createElement("div");
+ card.className = "card";
+
+ const img = document.createElement("img");
+ img.src = video.image ||
+  ("https://img.youtube.com/vi/" + video.id + "/mqdefault.jpg");
+ img.alt = video.title;
+
+ const title = document.createElement("h3");
+ title.textContent = video.title;
+
+ card.append(img, title);
+ card.onclick = () => playVideo(video);
+
+ return card;
+}
+
+function renderVideos() {
+ const cloudVideos = adminVideoCache.map(v => ({
+  id:v.videoId,
+  title:v.title,
+  image:"https://img.youtube.com/vi/" + v.videoId + "/mqdefault.jpg",
+  source:"firebase"
+ }));
+
+ const merged = [
+  ...cloudVideos,
+  ...videosData.filter(y => !cloudVideos.some(v => v.id === y.id))
+ ];
+
+ const all = document.getElementById("allVideos");
+ const featured = document.getElementById("featured");
+
+ all.replaceChildren();
+ featured.replaceChildren();
+
+ merged.forEach((video, index) => {
+  all.append(makeVideoCard(video));
+
+  if (index < 5) {
+   featured.append(makeVideoCard(video));
+  }
+ });
+}
+
+function playVideo(video) {
+ activeVideoId = video.id;
+
+ document.getElementById("videoTitle").textContent = video.title;
+ document.getElementById("videoFrame").replaceChildren();
+
+ const frame = document.createElement("iframe");
+
+ frame.src =
+  "https://www.youtube-nocookie.com/embed/" +
+  encodeURIComponent(video.id) + "?autoplay=1";
+
+ frame.allow = "autoplay; encrypted-media; picture-in-picture";
+ frame.allowFullscreen = true;
+
+ document.getElementById("videoFrame").append(frame);
+ document.getElementById("player").style.display = "block";
+
+ loadVideoComments(video.id);
+}
+
+function closePlayer() {
+ document.getElementById("player").style.display = "none";
+ document.getElementById("videoFrame").replaceChildren();
+ activeVideoId = "";
+}
+
+/* YOUTUBE PLAYLISTS */
+async function loadPlaylists() {
+ if (loadingPlaylists) return;
+
+ loadingPlaylists = true;
+
+ try {
+  let token = "";
+  let all = [];
+
+  do {
+   const params = {
+    part:"snippet,contentDetails",
+    channelId:CHANNEL_ID,
+    maxResults:50
+   };
+
+   if (token) params.pageToken = token;
+
+   const data = await apiRequest("playlists", params);
+
+   all.push(...(data.items || []));
+   token = data.nextPageToken || "";
+
+  } while (token);
+
+  playlistsData = all;
+  renderPlaylists();
+
+  document.getElementById("playlistStatus").textContent =
+   playlistsData.length + " Playlists मिलीं।";
+
+ } catch(error) {
+  document.getElementById("playlistStatus").textContent =
+   "Playlist Error: " + error.message;
+ }
+
+ loadingPlaylists = false;
+}
+
+function openPlaylist(p) {
+ document.getElementById("videoTitle").textContent = p.snippet.title;
+
+ const frame = document.createElement("iframe");
+
+ frame.src =
+  "https://www.youtube-nocookie.com/embed/videoseries?list=" +
+  encodeURIComponent(p.id);
+
+ frame.allowFullscreen = true;
+
+ document.getElementById("videoFrame").replaceChildren(frame);
+ document.getElementById("player").style.display = "block";
+}
+
+function renderPlaylists() {
+ const list = document.getElementById("playlistList");
+ list.replaceChildren();
+
+ playlistsData.forEach(p => {
+  const card = document.createElement("div");
+  card.className = "playlist";
+
+  const img = document.createElement("img");
+  img.src = p.snippet.thumbnails.medium?.url ||
+            p.snippet.thumbnails.default?.url || "";
+
+  const title = document.createElement("h3");
+  title.textContent = p.snippet.title;
+
+  card.append(img, title);
+  card.onclick = () => openPlaylist(p);
+
+  list.append(card);
+ });
+}
+
+/* BLOGGER ARTICLES */
+function bloggerCallback(data) {
+ const list = document.getElementById("articlesList");
+ list.replaceChildren();
+
+ const entries = data.feed?.entry || [];
+
+ if (!entries.length) {
+  list.textContent = "अभी कोई लेख उपलब्ध नहीं है।";
+  return;
+ }
+
+ entries.forEach(entry => {
+  const box = document.createElement("div");
+  box.className = "article";
+
+  const link = document.createElement("a");
+  link.textContent = entry.title?.$t || "Untitled Article";
+
+  const href = entry.link?.find(x => x.rel === "alternate");
+
+  if (href) {
+   link.href = href.href;
+   link.target = "_blank";
+   link.rel = "noopener noreferrer";
+  }
+
+  const desc = document.createElement("p");
+  desc.textContent = entry.summary
+   ? entry.summary.$t.replace(/<[^>]*>/g, "").slice(0,180)
+   : "";
+
+  box.append(link, desc);
+  list.append(box);
+ });
+}
+
+const feed = document.createElement("script");
+
+feed.src =
+ "https://researchcrimeawareness.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=19&callback=bloggerCallback";
+
+feed.onerror = () => {
+ document.getElementById("articlesList").textContent =
+  "Blogger लेख लोड नहीं हो पाए। इंटरनेट कनेक्शन जाँचें।";
+};
+
+document.body.appendChild(feed);
+
+/* LOGIN AND SIGNUP */
+function showAuth() {
+ document.getElementById("authPanel").classList.remove("hidden");
+ document.getElementById("authMessage").textContent =
+  "अपना Email और Password डालें।";
+}
+
+function hideAuth() {
+ document.getElementById("authPanel").classList.add("hidden");
+}
+
+function toggleAuthMode() {
+ authMode = authMode === "login" ? "signup" : "login";
+
+ document.getElementById("authHeading").textContent =
+  authMode === "login" ? "Login" : "Signup";
+
+ document.getElementById("authName").classList.toggle(
+  "hidden", authMode === "login"
+ );
+
+ document.querySelector("#authPanel .redbtn").textContent =
+  authMode === "login" ? "Login" : "Create Account";
+}
+
+async function submitAuth() {
+ const email = document.getElementById("authEmail").value.trim();
+ const password = document.getElementById("authPassword").value;
+ const name = document.getElementById("authName").value.trim();
+ const msg = document.getElementById("authMessage");
+
+ if (!auth) {
+  msg.textContent = "Firebase कनेक्शन शुरू नहीं हो पाया।";
+  return;
+ }
+
+ if (!email || !password) {
+  msg.textContent = "Email और Password भरें।";
+  return;
+ }
+
+ try {
+  if (authMode === "signup") {
+   if (!name) {
+    msg.textContent = "अपना नाम भरें।";
+    return;
+   }
+
+   const cred = await auth.createUserWithEmailAndPassword(email, password);
+
+   await db.collection("users").doc(cred.user.uid).set({
+    uid:cred.user.uid,
+    name,
+    email:cred.user.email,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+
+   msg.textContent = "Signup सफल। अब आप Login हैं।";
+
+  } else {
+   await auth.signInWithEmailAndPassword(email, password);
+   msg.textContent = "Login सफल।";
+  }
+
+  hideAuth();
+
+ } catch(e) {
+  msg.textContent = authError(e);
+ }
+}
+
+function authError(e) {
+ const codes = {
+  "auth/email-already-in-use":"यह Email पहले से रजिस्टर है।",
+  "auth/invalid-email":"Email सही नहीं है।",
+  "auth/weak-password":"Password कम से कम 6 अक्षर का रखें।",
+  "auth/user-not-found":"इस Email का अकाउंट नहीं मिला।",
+  "auth/wrong-password":"Password गलत है।",
+  "auth/invalid-credential":"Email या Password गलत है।",
+  "auth/too-many-requests":"कई बार कोशिश हुई है। कुछ देर बाद प्रयास करें।"
+ };
+
+ return codes[e.code] || e.message || "Login में समस्या आई।";
+}
+
+async function logoutUser() {
+ try {
+  await auth.signOut();
+ } catch(e) {
+  alert(e.message);
+ }
+}
+
+function updateAuthUI() {
+ const status = document.getElementById("authStatus");
+
+ status.textContent = currentUser
+  ? (currentUser.email + (isAdmin ? " (Admin)" : ""))
+  : "Guest";
+
+ document.getElementById("loginOpen").classList.toggle("hidden", !!currentUser);
+ document.getElementById("logoutBtn").classList.toggle("hidden", !currentUser);
+}
+
+function updateCommentControls() {
+ const ok = !!currentUser;
+
+ document.getElementById("commentText").disabled = !ok;
+ document.getElementById("commentSend").disabled = !ok;
+
+ document.getElementById("commentLoginHint").textContent = ok
+  ? "आप Login हैं। अपनी टिप्पणी लिखें।"
+  : "Comment करने के लिए Login करें।";
+}
+
+/* ADMIN PANEL */
+function extractVideoId(value) {
+ const v = value.trim();
+
+ if (/^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+
+ try {
+  const u = new URL(v);
+
+  if (u.hostname.includes("youtu.be")) {
+   return u.pathname.slice(1).split("/")[0];
+  }
+
+  if (u.searchParams.get("v")) {
+   return u.searchParams.get("v");
+  }
+
+  const m = u.pathname.match(/\/embed\/([^/]+)/);
+
+  if (m) return m[1];
+
+ } catch(e) {}
+
+ return "";
+}
+
+async function saveAdminVideo() {
+ if (!isAdmin) return;
+
+ const title = document.getElementById("adminVideoTitle").value.trim();
+ const raw = document.getElementById("adminVideoUrl").value.trim();
+ const id = extractVideoId(raw);
+ const status = document.getElementById("adminStatus");
+
+ if (!title || !id) {
+  status.textContent = "शीर्षक और सही YouTube URL/ID भरें।";
+  return;
+ }
+
+ try {
+  await db.collection("videos").add({
+   title,
+   videoId:id,
+   url:"https://www.youtube.com/watch?v=" + id,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+   createdBy:currentUser.uid
+  });
+
+  document.getElementById("adminVideoTitle").value = "";
+  document.getElementById("adminVideoUrl").value = "";
+
+  status.textContent = "वीडियो जोड़ दिया गया।";
+  loadAdminItems();
+
+ } catch(e) {
+  status.textContent = "वीडियो नहीं जुड़ा: " + e.message;
+ }
+}
+
+async function saveAdminArticle() {
+ if (!isAdmin) return;
+
+ const title = document.getElementById("adminArticleTitle").value.trim();
+ const url = document.getElementById("adminArticleUrl").value.trim();
+ const summary = document.getElementById("adminArticleSummary").value.trim();
+ const status = document.getElementById("adminStatus");
+
+ if (!title || !url) {
+  status.textContent = "लेख का शीर्षक और लिंक जरूरी है।";
+  return;
+ }
+
+ try {
+  const parsed = new URL(url);
+
+  if (!["http:","https:"].includes(parsed.protocol)) {
+   throw new Error("Invalid URL");
+  }
+
+  await db.collection("articles").add({
+   title,
+   url:parsed.href,
+   summary,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+   createdBy:currentUser.uid
+  });
+
+  document.getElementById("adminArticleTitle").value = "";
+  document.getElementById("adminArticleUrl").value = "";
+  document.getElementById("adminArticleSummary").value = "";
+
+  status.textContent = "लेख जोड़ दिया गया।";
+  loadAdminItems();
+
+ } catch(e) {
+  status.textContent = "लेख नहीं जुड़ा: " + e.message;
+ }
+}
+
+async function loadAdminItems() {
+ if (!isAdmin || !db) return;
+
+ try {
+  const [v,a] = await Promise.all([
+   db.collection("videos").orderBy("createdAt","desc").get(),
+   db.collection("articles").orderBy("createdAt","desc").get()
+  ]);
+
+  adminVideoCache = v.docs.map(d => ({id:d.id,...d.data()}));
+  adminArticleCache = a.docs.map(d => ({id:d.id,...d.data()}));
+
+  renderAdminList("adminVideos",adminVideoCache,"video");
+  renderAdminList("adminArticles",adminArticleCache,"article");
+
+  renderCloudContent();
+
+ } catch(e) {
+  document.getElementById("adminStatus").textContent =
+   "डेटा लोड नहीं हुआ: " + e.message;
+ }
+}
+
+function renderAdminList(target,items,type) {
+ const root = document.getElementById(target);
+ root.replaceChildren();
+
+ if (!items.length) {
+  root.textContent = "अभी कोई रिकॉर्ड नहीं है।";
+  return;
+ }
+
+ items.forEach(item => {
+  const box = document.createElement("div");
+  box.className = "article";
+
+  const title = document.createElement("strong");
+  title.textContent = item.title;
+
+  const del = document.createElement("button");
+  del.className = "graybtn";
+  del.textContent = "Delete";
+  del.onclick = () => deleteAdminItem(type,item.id);
+
+  box.append(title,document.createTextNode(" "),del);
+  root.append(box);
+ });
+}
+
+async function deleteAdminItem(type,id) {
+ if (!isAdmin || !confirm("क्या आप इसे हटाना चाहते हैं?")) return;
+
+ try {
+  await db.collection(type === "video" ? "videos" : "articles")
+   .doc(id).delete();
+
+  document.getElementById("adminStatus").textContent =
+   "रिकॉर्ड हटा दिया गया।";
+
+  loadAdminItems();
+
+ } catch(e) {
+  document.getElementById("adminStatus").textContent =
+   "हटाया नहीं जा सका: " + e.message;
+ }
+}
+
+function renderCloudContent() {
+ const videoItems = adminVideoCache.map(v => ({
+  id:v.videoId,
+  title:v.title,
+  image:"https://img.youtube.com/vi/" + v.videoId + "/mqdefault.jpg",
+  source:"firebase"
+ }));
+
+ const merged = [
+  ...videoItems,
+  ...videosData.filter(y => !videoItems.some(v => v.id === y.id))
+ ];
+
+ const all = document.getElementById("allVideos");
+ const featured = document.getElementById("featured");
+
+ all.replaceChildren();
+ featured.replaceChildren();
+
+ merged.forEach((v,i) => {
+  all.append(makeVideoCard(v));
+  if (i < 5) featured.append(makeVideoCard(v));
+ });
+
+ const list = document.getElementById("firebaseArticles");
+ list.replaceChildren();
+
+ adminArticleCache.forEach(a => {
+  const box = document.createElement("div");
+  box.className = "article";
+
+  const link = document.createElement("a");
+  link.textContent = a.title;
+  link.href = a.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+
+  const desc = document.createElement("p");
+  desc.textContent = a.summary || "";
+
+  box.append(link,desc);
+  list.append(box);
+ });
+}
+
+/* COMMENTS */
+async function sendComment() {
+ if (!currentUser || !activeVideoId) return;
+
+ const textValue = document.getElementById("commentText").value.trim();
+
+ if (!textValue) {
+  alert("पहले टिप्पणी लिखें।");
+  return;
+ }
+
+ if (textValue.length > 2000) {
+  alert("टिप्पणी 2000 अक्षरों से कम रखें।");
+  return;
+ }
+
+ try {
+  let name = currentUser.displayName || currentUser.email;
+
+  const profile = await db.collection("users").doc(currentUser.uid).get();
+
+  if (profile.exists && profile.data().name) {
+   name = profile.data().name;
+  }
+
+  await db.collection("comments").add({
+   uid:currentUser.uid,
+   name,
+   text:textValue,
+   videoId:activeVideoId,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  document.getElementById("commentText").value = "";
+
+  loadVideoComments(activeVideoId);
+  loadPublicComments();
+
+ } catch(e) {
+  alert("Comment नहीं भेजा जा सका: " + e.message);
+ }
+}
+
+async function loadVideoComments(videoId) {
+ const root = document.getElementById("videoComments");
+ root.textContent = "Comments लोड हो रहे हैं।";
+
+ try {
+  const snap = await db.collection("comments")
+   .where("videoId","==",videoId).limit(50).get();
+
+  root.replaceChildren();
+
+  snap.forEach(doc => renderComment(root,doc));
+
+  if (!snap.size) {
+   root.textContent = "अभी कोई टिप्पणी नहीं है।";
+  }
+
+ } catch(e) {
+  root.textContent = "Comments लोड नहीं हुए: " + e.message;
+ }
+}
+
+async function loadPublicComments() {
+ const root = document.getElementById("publicComments");
+
+ if (!db) return;
+
+ try {
+  const snap = await db.collection("comments").limit(30).get();
+
+  root.replaceChildren();
+
+  snap.forEach(doc => renderComment(root,doc));
+
+  if (!snap.size) {
+   root.textContent = "अभी कोई टिप्पणी नहीं है।";
+  }
+
+ } catch(e) {
+  root.textContent = "Comments उपलब्ध नहीं हैं।";
+ }
+}
+
+function renderComment(root,doc) {
+ const data = doc.data();
+
+ const box = document.createElement("div");
+ box.className = "comment";
+
+ const name = document.createElement("strong");
+ name.textContent = data.name || "User";
+
+ const body = document.createElement("p");
+ body.textContent = data.text || "";
+ body.style.color = "#ccc";
+
+ box.append(name,body);
+
+ if (currentUser && (currentUser.uid === data.uid || isAdmin)) {
+  const del = document.createElement("button");
+  del.className = "graybtn";
+  del.textContent = "Delete";
+
+  del.onclick = async () => {
+   try {
+    await db.collection("comments").doc(doc.id).delete();
+
+    if (activeVideoId) loadVideoComments(activeVideoId);
+    loadPublicComments();
+
+   } catch(e) {
+    alert(e.message);
+   }
+  };
+
+  box.append(del);
+ }
+
+ root.append(box);
+}
+
+/* NAVIGATION AND SEARCH */
+function home() {
+ document.getElementById("searchBox").classList.add("hidden");
+ document.getElementById("content").style.display = "block";
  window.scrollTo(0,0);
 }
 
-function videoCard(v){
- const id=v.id.videoId||v.id;
- const title=v.snippet.title;
- const img=v.snippet.thumbnails.medium?.url||"";
- return `<div class="card" tabindex="0" onclick="playVideo('${id}')">
- <img src="${img}" loading="lazy">
- <div class="card-info">${title}</div></div>`;
+function videos() {
+ home();
+ document.getElementById("allVideos").scrollIntoView({behavior:"smooth"});
 }
 
-function playVideo(id){
- showPage("videos");
- document.getElementById("player").innerHTML=
- `<iframe src="https://www.youtube.com/embed/${id}" title="YouTube video" frameborder="0" allowfullscreen></iframe>`;
+function playlists() {
+ home();
+ document.getElementById("playlistList").scrollIntoView({behavior:"smooth"});
 }
 
-async function loadVideos(more=false){
- try{
-  let url=API+"search?part=snippet&channelId="+CHANNEL_ID+
-  "&maxResults=12&order=date&type=video&key="+API_KEY;
-  if(more&&nextPageToken) url+="&pageToken="+nextPageToken;
-  const r=await fetch(url);
-  const d=await r.json();
-  if(d.error) throw new Error(d.error.message);
-  if(!more) videos=[];
-  videos=videos.concat(d.items||[]);
-  nextPageToken=d.nextPageToken||"";
-  renderVideos();
-  localStorage.setItem("iraVideos",JSON.stringify(videos));
- }catch(e){
-  document.getElementById("videoList").innerHTML="वीडियो लोड नहीं हुए। इंटरनेट या YouTube API जाँचें।";
-  const saved=localStorage.getItem("iraVideos");
-  if(saved){videos=JSON.parse(saved);renderVideos();}
+function articles() {
+ home();
+ document.getElementById("articlesList").scrollIntoView({behavior:"smooth"});
+}
+
+function searchPage() {
+ home();
+ document.getElementById("searchBox").classList.remove("hidden");
+ document.getElementById("searchInput").focus();
+}
+
+function doSearch() {
+ const q = document.getElementById("searchInput").value.toLowerCase().trim();
+ const result = document.getElementById("searchResults");
+
+ result.replaceChildren();
+
+ if (!q) return;
+
+ const cloudVideos = adminVideoCache.map(v => ({
+  id:v.videoId,
+  title:v.title,
+  image:"https://img.youtube.com/vi/" + v.videoId + "/mqdefault.jpg"
+ }));
+
+ const allVideos = [...cloudVideos,...videosData]
+  .filter((v,i,a) => a.findIndex(x => x.id === v.id) === i);
+
+ const vh = document.createElement("h3");
+ vh.textContent = "Videos";
+ result.append(vh);
+ const matches = allVideos.filter(v => v.title.toLowerCase().includes(q));
+
+ if (!matches.length) {
+  const p = document.createElement("p");
+  p.textContent = "कोई वीडियो नहीं मिला।";
+  result.append(p);
+ } else {
+  matches.forEach(v => result.append(makeVideoCard(v)));
  }
-}
 
-function renderVideos(){
- const html=videos.map(videoCard).join("");
- document.getElementById("videoList").innerHTML=html||"अभी वीडियो उपलब्ध नहीं हैं।";
- document.getElementById("homeVideos").innerHTML=videos.slice(0,10).map(videoCard).join("");
-}
+ const ph = document.createElement("h3");
+ ph.textContent = "Playlists";
+ result.append(ph);
 
-function loadMoreVideos(){
- if(nextPageToken) loadVideos(true);
-}
+ const pm = playlistsData.filter(p =>
+  p.snippet.title.toLowerCase().includes(q)
+ );
 
-async function loadPlaylists(){
- try{
-  const url=API+"playlists?part=snippet&channelId="+CHANNEL_ID+
-  "&maxResults=20&key="+API_KEY;
-  const r=await fetch(url);
-  const d=await r.json();
-  if(d.error) throw new Error(d.error.message);
-  playlists=d.items||[];
-  renderPlaylists();
- }catch(e){
-  document.getElementById("playlistList").innerHTML="Playlists लोड नहीं हुईं।";
- }
-}
-
-function renderPlaylists(){
- const html=playlists.map(p=>{
-  const id=p.id;
-  const title=p.snippet.title;
-  const img=p.snippet.thumbnails.medium?.url||"";
-  return `<div class="card" tabindex="0" onclick="openPlaylist('${id}')">
-  <img src="${img}" loading="lazy"><div class="card-info">${title}</div></div>`;
- }).join("");
- document.getElementById("playlistList").innerHTML=html||"अभी कोई Playlist उपलब्ध नहीं है।";
- document.getElementById("homePlaylists").innerHTML=playlists.slice(0,10).map(p=>
- `<div class="card" onclick="openPlaylist('${p.id}')">
- <img src="${p.snippet.thumbnails.medium?.url||''}">
- <div class="card-info">${p.snippet.title}</div></div>`).join("");
-}
-
-function openPlaylist(id){
- window.open("https://www.youtube.com/playlist?list="+id,"_blank");
-}
-
-function loadArticles(){
- const script=document.createElement("script");
- script.src="https://researchcrimeawareness.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=19&callback=bloggerCallback";
- document.body.appendChild(script);
-}
-
-function bloggerCallback(data){
- articles=(data.feed.entry||[]).map(entry=>{
-  const link=entry.link.find(x=>x.rel==="alternate");
-  return {title:entry.title.$t,url:link?link.href:"#"};
+ pm.forEach(p => {
+  const item = document.createElement("div");
+  item.className = "article";
+  item.textContent = p.snippet.title;
+  item.onclick = () => openPlaylist(p);
+  result.append(item);
  });
- renderArticles();
- localStorage.setItem("iraArticles",JSON.stringify(articles));
+
+ const ah =
+  document.createElement("h3");
+ ah.textContent = "Articles";
+ result.append(ah);
+
+ const articleMatches = adminArticleCache.filter(a =>
+  a.title.toLowerCase().includes(q) ||
+  String(a.summary || "").toLowerCase().includes(q)
+ );
+
+ articleMatches.forEach(a => {
+  const item = document.createElement("div");
+  item.className = "article";
+
+  const link = document.createElement("a");
+  link.textContent = a.title;
+  link.href = a.url;
+  link.target = "_blank";
+
+  const p = document.createElement("p");
+  p.textContent = a.summary || "";
+
+  item.append(link,p);
+  result.append(item);
+ });
 }
 
-function articleCard(a){
- return `<div class="article-card" onclick="window.open('${a.url}','_blank')">
- <h3>${a.title}</h3><p>RESEARCH CRIME AWARENESS · Read Article →</p></div>`;
-}
+/* START APP */
+loadChannel();
 
-function renderArticles(){
- document.getElementById("articleList").innerHTML=articles.map(articleCard).join("")||"अभी Articles उपलब्ध नहीं हैं।";
- document.getElementById("homeArticles").innerHTML=articles.slice(0,10).map(articleCard).join("");
-}
-
-function searchContent(){
- const q=document.getElementById("searchInput").value.toLowerCase();
- const v=videos.filter(x=>x.snippet.title.toLowerCase().includes(q));
- const a=articles.filter(x=>x.title.toLowerCase().includes(q));
- document.getElementById("searchResults").innerHTML=
- v.map(videoCard).join("")+a.map(articleCard).join("");
-}
-
-function login(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- auth.signInWithEmailAndPassword(email,password)
- .catch(e=>document.getElementById("authMessage").innerText=e.message);
-}
-
-function register(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- if(password.length<6){
-  document.getElementById("authMessage").innerText="Password कम से कम 6 अक्षर का होना चाहिए।";
-  return;
- }
- auth.createUserWithEmailAndPassword(email,password)
- .catch(e=>document.getElementById("authMessage").innerText=e.message);
-}
-
-function resetPassword(){
- const email=document.getElementById("email").value.trim();
- if(!email){document.getElementById("authMessage").innerText="पहले Email लिखें।";return;}
- auth.sendPasswordResetEmail(email)
- .then(()=>document.getElementById("authMessage").innerText="Password reset email भेज दिया गया है।")
- .catch(e=>document.getElementById("authMessage").innerText=e.message);
-}
-
-function logout(){auth.signOut();}
-
-auth.onAuthStateChanged(user=>{
- const logged=!!user;
- document.getElementById("authArea").classList.toggle("hidden",logged);
- document.getElementById("userArea").classList.toggle("hidden",!logged);
- document.getElementById("adminPanel").classList.toggle("hidden",!(user&&user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()));
- if(user){
-  document.getElementById("userEmail").innerText=user.email;
-  if(user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()) loadAdminItems();
- }
-});
-
-async function saveAdminVideo(){
- const title=document.getElementById("adminVideoTitle").value.trim();
- const url=document.getElementById("adminVideoUrl").value.trim();
- if(!title||!url){alert("Title और URL भरें।");return;}
- try{
-  await db.collection("adminVideos").add({title,url,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  document.getElementById("adminVideoTitle").value="";
-  document.getElementById("adminVideoUrl").value="";
-  loadAdminItems();alert("Video सेव हो गया।");
- }catch(e){alert(e.message);}
-}
-
-async function saveAdminArticle(){
- const title=document.getElementById("adminArticleTitle").value.trim();
- const url=document.getElementById("adminArticleUrl").value.trim();
- if(!title||!url){alert("Title और URL भरें।");return;}
- try{
-  await db.collection("adminArticles").add({title,url,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  document.getElementById("adminArticleTitle").value="";
-  document.getElementById("adminArticleUrl").value="";
-  loadAdminItems();alert("Article सेव हो गया।");
- }catch(e){alert(e.message);}
-}
-
-async function loadAdminItems(){
- const box=document.getElementById("adminItems");
- box.innerHTML="लोड हो रहा है...";
- try{
-  const [v,a]=await Promise.all([
-   db.collection("adminVideos").get(),
-   db.collection("adminArticles").get()
-  ]);
-  let html="";
-  v.forEach(doc=>{
-   const x=doc.data();
-   html+=`<p>🎬 ${x.title} — <a href="${x.url}" target="_blank">Open</a></p>`;
-  });
-  a.forEach(doc=>{
-   const x=doc.data();
-   html+=`<p>📄 ${x.title} — <a href="${x.url}" target="_blank">Open</a></p>`;
-  });
-  box.innerHTML=html||"अभी कोई Admin Content सेव नहीं है।";
- }catch(e){box.innerText=e.message;}
-}
-
-// TV REMOTE: Arrow keys and Enter
-document.addEventListener("keydown",e=>{
- if(["ArrowRight","ArrowLeft","ArrowUp","ArrowDown","Enter"].includes(e.key)){
-  const items=[...document.querySelectorAll(".menu button, .card[tabindex='0']")];
-  const current=items.indexOf(document.activeElement);
-  if(e.key==="Enter"&&document.activeElement.matches(".menu button,.card")){
-   document.activeElement.click();
-  }else if(current>=0&&(e.key==="ArrowRight"||e.key==="ArrowDown")){
-   items[(current+1)%items.length]?.focus();
-  }else if(current>=0&&(e.key==="ArrowLeft"||e.key==="ArrowUp")){
-   items[(current-1+items.length)%items.length]?.focus();
-  }
- }
-});
-
-loadVideos();
-loadPlaylists();
-loadArticles();
-
-const savedVideos=localStorage.getItem("iraVideos");
-if(savedVideos&&!videos.length){videos=JSON.parse(savedVideos);renderVideos();}
-const savedArticles=localStorage.getItem("iraArticles");
-if(savedArticles){articles=JSON.parse(savedArticles);renderArticles();}
-
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load", () => {
+  navigator.serviceWorker.register("./service-worker.js")
+   .catch(err => console.log("PWA registration:",err));
  });
 }
 </script>
