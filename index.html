@@ -568,5 +568,8 @@ $("nav").replaceChildren(...[["होम",home],["🔴 Live",playLive],["वी�
  .map(([t,f])=>el("button",{textContent:t,onclick:f})));
 })();
 </script>
+ <style>
+#nav button:nth-child(n+9){display:none}
+ </style>
 </body>
 </html>
