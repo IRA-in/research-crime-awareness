@@ -414,9 +414,10 @@ addEventListener("pagehide",()=>window.speechSynthesis?.cancel());
 function pronounce(text){
  const words={NCRIB:"एन सी आर आई बी",NGO:"एन जी ओ",RAW:"रॉ",FIR:"एफ आई आर",IRA:"आई आर ए"};
  const letters="ए बी सी डी ई एफ जी एच आई जे के एल एम एन ओ पी क्यू आर एस टी यू वी डब्ल्यू एक्स वाई ज़ेड".split(" ");
- return text.replace(/\b[A-Z](?:\.?[A-Z])+\b/g,m=>{
-  const w=m.replace(/\./g,"");
-  return words[w]||(w.length<=4?[...w].map(c=>letters[c.charCodeAt(0)-65]).join(" "):m);
+ return text.replace(/\b([A-Z](?:\.?[A-Z])+)\.?(['’]?s)?\b/g,(m,name,plural)=>{
+  const w=name.replace(/\./g,"");
+  const said=words[w]||(w.length<=4?[...w].map(c=>letters[c.charCodeAt(0)-65]).join(" "):"");
+  return said?said+(plural?"ज़":""):m;
  });
 }
 if("speechSynthesis" in window){
