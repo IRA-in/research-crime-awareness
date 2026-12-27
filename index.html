@@ -44,14 +44,23 @@ input,textarea{width:100%;padding:11px;margin:5px 0;background:var(--panel);colo
 #frame iframe{width:100%;aspect-ratio:16/9;border:0;margin-top:10px}
 footer{text-align:center;padding-block:28px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .card,.box,.hero{background:linear-gradient(150deg,#191c3a,#26101a)}
-#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 35%,#3a0a14,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;animation:out .6s 3.5s forwards}
-.stage{perspective:700px}
-.stage img{width:190px;height:190px;border-radius:50%;box-shadow:0 25px 60px #000,0 0 45px #8b0f1e;animation:spin 2.4s cubic-bezier(.2,.8,.2,1) both}
-#intro b{font-size:46px;letter-spacing:8px;text-shadow:0 1px 0 #999,0 2px 0 #777,0 3px 0 #555,0 8px 14px #000;animation:rise 1s 1.2s both}
-#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
-@keyframes spin{from{transform:translateZ(-900px) rotateY(-720deg) rotateX(35deg);opacity:0}}
-@keyframes rise{from{transform:perspective(500px) rotateX(90deg) translateY(40px);opacity:0}}
-@keyframes out{to{opacity:0;visibility:hidden}}
+#ira{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:20px;animation:iraOut .8s 9.2s forwards}
+.ira-pic{width:140px;height:140px;border-radius:50%;box-shadow:0 22px 35px #000,0 0 50px rgba(224,36,58,.7);animation:iraPic 1.4s both}
+.ira-big{display:flex;gap:6px;font:800 clamp(90px,30vw,190px)/1 Mukta,Arial,sans-serif;color:#b1101f;animation:iraZoom 10s linear forwards}
+.ira-big span{position:relative;text-shadow:0 0 25px #8b0f1e,1px 1px 0 #6d0b16,3px 3px 0 #5e0912,5px 5px 0 #50070f,7px 7px 0 #42050c,9px 9px 0 #340409,12px 14px 12px #000,24px 30px 35px rgba(139,15,30,.6);animation:iraIn 1s cubic-bezier(.2,.8,.2,1) both}
+.ira-big span::after{content:"";position:absolute;left:0;right:-20px;bottom:-14px;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(224,36,58,.55),transparent 70%);filter:blur(5px)}
+.ira-big span:nth-child(1){animation-delay:.8s}
+.ira-big span:nth-child(2){animation-delay:1.7s}
+.ira-big span:nth-child(3){animation-delay:2.6s}
+.ira-line{width:80%;max-width:520px;height:3px;background:linear-gradient(90deg,transparent,#e0243a,transparent);animation:iraLine 1.2s 3.8s both}
+.ira-name{font:800 clamp(16px,4.6vw,30px)/1.5 Mukta,Arial,sans-serif;color:#fff;letter-spacing:4px;text-shadow:0 6px 12px #8b0f1e;animation:iraName 2.2s 4.6s both}
+@keyframes iraPic{from{opacity:0;transform:scale(.3) rotateY(180deg)}}
+@keyframes iraIn{from{opacity:0;transform:scale(5);filter:blur(18px)}}
+@keyframes iraZoom{to{transform:scale(1.14)}}
+@keyframes iraLine{from{transform:scaleX(0)}}
+@keyframes iraName{from{opacity:0;letter-spacing:14px;filter:blur(10px)}}
+@keyframes iraOut{to{opacity:0;visibility:hidden}}
+.logo img{box-shadow:0 5px 10px #000,0 0 14px rgba(224,36,58,.8)}
 #lang select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px;max-width:150px}
 .goog-te-gadget{font-size:0!important}
 .goog-te-gadget span{display:none}
@@ -60,18 +69,16 @@ body{top:0!important}
 </style>
 </head>
 <body>
-<div id="intro" translate="no" onclick="this.remove()">
- <div class="stage"><img src="./icon-512.png" alt="IRA Logo" onerror="this.remove()"></div>
- <b>IRA</b><div>INSIGHT RESEARCH ASSOCIATION</div>
- <div class="small">Crime Research Awareness</div>
- <video src="./intro.mp4" muted autoplay playsinline
-  onplaying="this.style.opacity=1;this.parentNode.style.animation='none'"
-  onended="this.parentNode.remove()" onerror="this.remove()"></video>
+<div id="ira" translate="no" onclick="this.remove()">
+ <img class="ira-pic" src="./icon-512.png" alt="IRA Logo" onerror="this.remove()">
+ <div class="ira-big"><span>I</span><span>R</span><span>A</span></div>
+ <div class="ira-line"></div>
+ <div class="ira-name">INSIGHT RESEARCH ASSOCIATION</div>
 </div>
 <script>
-const intro=document.getElementById("intro");
-if(sessionStorage.getItem("intro"))intro.remove();
-else{sessionStorage.setItem("intro","1");setTimeout(()=>intro.remove(),12000)}
+const ira=document.getElementById("ira");
+if(sessionStorage.getItem("ira"))ira.remove();
+else{sessionStorage.setItem("ira","1");setTimeout(()=>ira.remove(),10000)}
 </script>
 
 <div class="top">
@@ -132,6 +139,23 @@ else{sessionStorage.setItem("intro","1");setTimeout(()=>intro.remove(),12000)}
   <a href="https://www.facebook.com/crimeresearchawareness" target="_blank" rel="noopener">Facebook</a><br>
   <a href="https://www.linkedin.com/in/sweta-singh-00a17a413" target="_blank" rel="noopener">LinkedIn</a></div></section>
  <section><h2>Comments</h2><div id="publicComments"></div></section>
+<section id="about">
+ <h2>About & Legal</h2>
+ <details class="box"><summary><b>About Us (हमारे बारे में)</b></summary>
+  <p>IRA – Insight Research Association अपराध जागरूकता और रिसर्च से जुड़ा मंच है। यहाँ वीडियो, लेख और चर्चाओं के ज़रिए लोगों तक जानकारी पहुँचाई जाती है।</p></details>
+ <details class="box"><summary><b>Mission (हमारा लक्ष्य)</b></summary>
+  <p>लोगों को धोखाधड़ी और अपराध के तरीकों के बारे में सरल भाषा में जागरूक करना, ताकि वे जाँच-परखकर फ़ैसला लें।</p></details>
+ <details class="box"><summary><b>Vision (हमारी सोच)</b></summary>
+  <p>एक जागरूक और सुरक्षित समाज, जहाँ हर नागरिक अपने अधिकार जानता हो और गलत के ख़िलाफ़ कानूनी रास्ता अपना सके।</p></details>
+ <details class="box"><summary><b>Terms & Conditions (नियम और शर्तें)</b></summary>
+  <p>• यह सामग्री सिर्फ़ जानकारी के लिए है, कानूनी सलाह नहीं।<br>• टिप्पणी में गाली, धमकी, झूठे आरोप या किसी की निजी जानकारी न लिखें। ऐसी टिप्पणी हटाई जा सकती है।<br>• हमारी सामग्री बिना अनुमति दोबारा प्रकाशित न करें।</p></details>
+ <details class="box"><summary><b>Privacy Policy (गोपनीयता)</b></summary>
+  <p>अकाउंट बनाने पर आपका नाम और ईमेल Firebase में रखा जाता है। टिप्पणी और आपका नाम सबको दिखता है। साइट YouTube, Blogger, Google Translate और Firebase का उपयोग करती है, जिनकी अपनी नीतियाँ लागू होती हैं।</p></details>
+ <details class="box"><summary><b>Disclaimer (अस्वीकरण)</b></summary>
+  <p>किसी व्यक्ति या संस्था पर लगे आरोप, जब तक अदालत में साबित न हों, आरोप ही माने जाएँ। गलती दिखे तो हमें बताएँ, जाँचकर सुधार करेंगे।</p></details>
+ <details class="box"><summary><b>Contact (संपर्क)</b></summary>
+  <p><a href="mailto:crimeresearch996@gmail.com">crimeresearch996@gmail.com</a></p></details>
+</section>
 </main>
 
 <div id="player" class="hidden">
@@ -167,7 +191,7 @@ let ytVideos=[],cloudVideos=[],cloudArticles=[],playlists=[],blogPosts=[],upload
 
 /* Navigation */
 function go(id){$("search").classList.add("hidden");$(id).scrollIntoView({behavior:"smooth"})}
-[["Home",()=>scrollTo(0,0)],["🔴 Live",()=>playLive()],["Videos",()=>go("latest")],["Playlists",()=>go("playlists")],["Blog",()=>go("articles")],["Podcast",()=>go("podcast")],["Community",()=>go("community")],["Search",()=>{$("search").classList.remove("hidden");$("search").scrollIntoView();$("q").focus()}]]
+[["Home",()=>scrollTo(0,0)],["🔴 Live",()=>playLive()],["Videos",()=>go("latest")],["Playlists",()=>go("playlists")],["Blog",()=>go("articles")],["Podcast",()=>go("podcast")],["Community",()=>go("community")],["About",()=>go("about")],["Search",()=>{$("search").classList.remove("hidden");$("search").scrollIntoView();$("q").focus()}]]
 .forEach(([t,f])=>$("nav").append(el("button",{textContent:t,onclick:f})));
 
 /* YouTube */
@@ -233,7 +257,7 @@ function playLive(){
 }
 function closePlayer(){$("player").classList.add("hidden");$("frame").replaceChildren();activeId=""}
 
-/* Blogger and read-aloud */
+/* Blogger */
 const plain=html=>new DOMParser().parseFromString(html,"text/html").body.textContent.replace(/\s+/g," ").trim();
 function bloggerCallback(data){
  blogPosts=(data.feed.entry||[]).map(e=>{
@@ -410,6 +434,7 @@ function googleTranslateElementInit(){
 }
 document.body.append(el("script",{src:"https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"}));
 addEventListener("pagehide",()=>window.speechSynthesis?.cancel());
+
 /* Pronunciation */
 function pronounce(text){
  const words={NCRIB:"एन सी आर आई बी",NGO:"एन जी ओ",RAW:"रॉ",FIR:"एफ आई आर",IRA:"आई आर ए"};
@@ -424,6 +449,7 @@ if("speechSynthesis" in window){
  const rawSpeak=speechSynthesis.speak.bind(speechSynthesis);
  speechSynthesis.speak=u=>{if(u.lang==="hi-IN")u.text=pronounce(u.text);rawSpeak(u)};
 }
+
 /* Start */
 try{
  firebase.initializeApp(firebaseConfig);
@@ -433,6 +459,25 @@ try{
 }catch(e){console.error(e)}
 loadChannel();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./service-worker.js").catch(console.log);
+</script>
+<script>
+/* Blog pages and labels in menu */
+const BLOG="https://researchcrimeawareness.blogspot.com";
+function addMenu(text,url){
+ $("nav").append(el("button",{textContent:text,onclick:()=>window.open(url,"_blank","noopener")}));
+}
+function blogPages(data){
+ (data.feed.entry||[]).forEach(p=>{
+  const l=p.link.find(x=>x.rel==="alternate");
+  if(l)addMenu(p.title.$t,l.href);
+ });
+}
+function blogLabels(data){
+ (data.feed.category||[]).forEach(c=>addMenu(c.term,BLOG+"/search/label/"+encodeURIComponent(c.term)));
+}
+[["pages","blogPages",50],["posts","blogLabels",0]].forEach(([type,callback,max])=>{
+ document.body.append(el("script",{src:BLOG+"/feeds/"+type+"/default?alt=json-in-script&max-results="+max+"&callback="+callback}));
+});
 </script>
 </body>
 </html>
