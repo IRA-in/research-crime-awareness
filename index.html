@@ -44,10 +44,13 @@ input,textarea{width:100%;padding:11px;margin:5px 0;background:var(--panel);colo
 #frame iframe{width:100%;aspect-ratio:16/9;border:0;margin-top:10px}
 footer{text-align:center;padding-block:28px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .card,.box,.hero{background:linear-gradient(150deg,#191c3a,#26101a)}
-#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;animation:out .5s 2.5s forwards}
-#intro img{width:150px;height:150px;border-radius:50%;animation:zoom 1.2s ease-out}
-#intro b{font-size:40px;letter-spacing:6px}
-@keyframes zoom{from{transform:scale(.4);opacity:0}}
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 35%,#3a0a14,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;animation:out .6s 3.5s forwards}
+.stage{perspective:700px}
+.stage img{width:190px;height:190px;border-radius:50%;box-shadow:0 25px 60px #000,0 0 45px #8b0f1e;animation:spin 2.4s cubic-bezier(.2,.8,.2,1) both}
+#intro b{font-size:46px;letter-spacing:8px;text-shadow:0 1px 0 #999,0 2px 0 #777,0 3px 0 #555,0 8px 14px #000;animation:rise 1s 1.2s both}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+@keyframes spin{from{transform:translateZ(-900px) rotateY(-720deg) rotateX(35deg);opacity:0}}
+@keyframes rise{from{transform:perspective(500px) rotateX(90deg) translateY(40px);opacity:0}}
 @keyframes out{to{opacity:0;visibility:hidden}}
 #lang select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px;max-width:150px}
 .goog-te-gadget{font-size:0!important}
@@ -58,11 +61,18 @@ body{top:0!important}
 </head>
 <body>
 <div id="intro" translate="no" onclick="this.remove()">
- <img src="./icon-512.png" alt="IRA Logo" onerror="this.remove()">
+ <div class="stage"><img src="./icon-512.png" alt="IRA Logo" onerror="this.remove()"></div>
  <b>IRA</b><div>INSIGHT RESEARCH ASSOCIATION</div>
  <div class="small">Crime Research Awareness</div>
+ <video src="./intro.mp4" muted autoplay playsinline
+  onplaying="this.style.opacity=1;this.parentNode.style.animation='none'"
+  onended="this.parentNode.remove()" onerror="this.remove()"></video>
 </div>
-<script>if(sessionStorage.getItem("intro"))document.getElementById("intro").remove();else sessionStorage.setItem("intro","1")</script>
+<script>
+const intro=document.getElementById("intro");
+if(sessionStorage.getItem("intro"))intro.remove();
+else{sessionStorage.setItem("intro","1");setTimeout(()=>intro.remove(),12000)}
+</script>
 
 <div class="top">
 <header>
@@ -70,7 +80,7 @@ body{top:0!important}
  <div><span class="small" id="authStatus">Guest</span>
  <button class="gray" id="authBtn">Login</button></div>
 </header>
-<div style="padding:0 18px 4px" class="small">🌐 भाषा: <span id="lang"></span></div>
+<div style="padding:0 18px 4px" class="small">🌐 <button class="gray" translate="no" onclick="toHindi()" style="padding:3px 10px">हिंदी</button> <span id="lang"></span></div>
 <nav id="nav"></nav>
 </div>
 
@@ -244,15 +254,27 @@ function speak(btn,text){
  stopSpeak();
  if(same)return;
  speaking=btn;btn.textContent="⏹ रोकें";
- const parts=text.match(/[^।.?!]{1,180}[।.?!]?/g)||[text];
- const lang=/[\u0900-\u097F]/.test(text)?"hi-IN":"en-IN";
+ const clean=text.replace(/https?:\/\/\S+|#\S+|[\p{Extended_Pictographic}*_|]/gu," ").replace(/\s+/g," ").trim();
+ const parts=[];
+ (clean.match(/[^।?!.]+[।?!.]*/g)||[clean]).forEach(sentence=>{
+  let line="";
+  sentence.split(" ").forEach(w=>{
+   if((line+" "+w).length>160){parts.push(line);line=w}else line+=" "+w;
+  });
+  if(line.trim())parts.push(line);
+ });
+ const lang=/[\u0900-\u097F]/.test(clean)?"hi-IN":"en-IN";
+ const voices=speechSynthesis.getVoices().filter(v=>v.lang.replace("_","-")===lang);
+ const voice=voices.find(v=>/google/i.test(v.name))||voices[0];
  parts.forEach((t,i)=>{
   const u=new SpeechSynthesisUtterance(t);
-  u.lang=lang;
+  u.lang=lang;u.rate=0.9;
+  if(voice)u.voice=voice;
   if(i===parts.length-1)u.onend=()=>{if(speaking===btn)stopSpeak()};
   speechSynthesis.speak(u);
  });
 }
+window.speechSynthesis?.getVoices();
 const articleBox=a=>el("div",{className:"box"},link(a.title,a.url),el("p",{textContent:a.summary||""}),
  el("button",{className:"gray",textContent:"🔊 सुनें",onclick:e=>speak(e.currentTarget,a.title+"। "+(a.full||a.summary||""))}));
 function renderArticles(root,items){root.replaceChildren(...items.map(articleBox))}
@@ -377,6 +399,12 @@ $("q").oninput=()=>{
 };
 
 /* Language */
+function toHindi(){
+ const gone="googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
+ document.cookie=gone;
+ document.cookie=gone+";domain="+location.hostname;
+ location.reload();
+}
 function googleTranslateElementInit(){
  new google.translate.TranslateElement({pageLanguage:"hi",includedLanguages:"hi,en,bn,mr,gu,pa,ta,te,kn,ml,or,ur"},"lang");
 }
