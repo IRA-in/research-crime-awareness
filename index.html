@@ -22,7 +22,7 @@ nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px
 nav button{background:none;border:0;border-radius:6px;color:var(--mute);font:600 14px Mukta,sans-serif;white-space:nowrap;padding:6px 10px;cursor:pointer}
 nav button:hover{background:var(--panel);color:var(--ink)}
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding-block:18px;background:var(--panel);border-bottom:1px solid var(--line)}
-section{padding-block:14px;scroll-margin-top:110px}
+section{padding-block:14px;scroll-margin-top:130px}
 h2{font-size:20px;margin:10px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .red,.gray{font:600 14px Mukta,sans-serif;border-radius:6px;padding:9px 18px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff}
 .gray{background:none;color:var(--ink);border-color:var(--line)}
@@ -36,6 +36,7 @@ button:disabled{opacity:.5}
 .card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .card p{margin:0;padding:8px 10px;font-size:14px;line-height:1.5}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:10px 0}
+.box button{margin-top:6px}
 input,textarea{width:100%;padding:11px;margin:5px 0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit}
 .small{font-size:13px;color:var(--mute);margin:0}
 .hidden{display:none!important}
@@ -43,15 +44,33 @@ input,textarea{width:100%;padding:11px;margin:5px 0;background:var(--panel);colo
 #frame iframe{width:100%;aspect-ratio:16/9;border:0;margin-top:10px}
 footer{text-align:center;padding-block:28px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .card,.box,.hero{background:linear-gradient(150deg,#191c3a,#26101a)}
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;animation:out .5s 2.5s forwards}
+#intro img{width:150px;height:150px;border-radius:50%;animation:zoom 1.2s ease-out}
+#intro b{font-size:40px;letter-spacing:6px}
+@keyframes zoom{from{transform:scale(.4);opacity:0}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+#lang select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px;max-width:150px}
+.goog-te-gadget{font-size:0!important}
+.goog-te-gadget span{display:none}
+body>.skiptranslate{display:none!important}
+body{top:0!important}
 </style>
 </head>
 <body>
+<div id="intro" translate="no" onclick="this.remove()">
+ <img src="./icon-512.png" alt="IRA Logo" onerror="this.remove()">
+ <b>IRA</b><div>INSIGHT RESEARCH ASSOCIATION</div>
+ <div class="small">Crime Research Awareness</div>
+</div>
+<script>if(sessionStorage.getItem("intro"))document.getElementById("intro").remove();else sessionStorage.setItem("intro","1")</script>
+
 <div class="top">
 <header>
- <div class="logo"><img src="./ira-logo.png" alt="" onerror="this.remove()">IRA ⚖️<small style="display:block;font-size:10px;letter-spacing:1px;color:#b3b3b3">INSIGHT RESEARCH ASSOCIATION</small></div>
+ <div class="logo" translate="no"><img src="./icon-192.png" alt="" onerror="this.remove()">IRA ⚖️<small style="display:block;font-size:10px;letter-spacing:1px;color:#b3b3b3">INSIGHT RESEARCH ASSOCIATION</small></div>
  <div><span class="small" id="authStatus">Guest</span>
  <button class="gray" id="authBtn">Login</button></div>
 </header>
+<div style="padding:0 18px 4px" class="small">🌐 भाषा: <span id="lang"></span></div>
 <nav id="nav"></nav>
 </div>
 
@@ -189,6 +208,7 @@ async function loadChannel(){
 
 /* Player */
 function play(title,id,list){
+ stopSpeak();
  activeId=id;
  const src="https://www.youtube-nocookie.com/embed/"+(list?"videoseries?list="+encodeURIComponent(list):encodeURIComponent(id)+"?autoplay=1");
  $("frame").replaceChildren(el("iframe",{src,allow:"autoplay; encrypted-media; picture-in-picture",allowFullscreen:true}));
@@ -203,16 +223,38 @@ function playLive(){
 }
 function closePlayer(){$("player").classList.add("hidden");$("frame").replaceChildren();activeId=""}
 
-/* Blogger */
+/* Blogger and read-aloud */
+const plain=html=>new DOMParser().parseFromString(html,"text/html").body.textContent.replace(/\s+/g," ").trim();
 function bloggerCallback(data){
- blogPosts=(data.feed.entry||[]).map(e=>({
-  title:e.title.$t,
-  url:e.link.find(l=>l.rel==="alternate")?.href||"",
-  summary:(e.summary?.$t||"").replace(/<[^>]*>/g,"").slice(0,180)
- }));
+ blogPosts=(data.feed.entry||[]).map(e=>{
+  const full=plain(e.content?.$t||e.summary?.$t||"");
+  return {title:e.title.$t,url:e.link.find(l=>l.rel==="alternate")?.href||"",summary:full.slice(0,180),full};
+ });
  renderArticles($("blog"),blogPosts);
 }
-const articleBox=a=>el("div",{className:"box"},link(a.title,a.url),el("p",{textContent:a.summary||""}));
+let speaking=null;
+function stopSpeak(){
+ window.speechSynthesis?.cancel();
+ if(speaking)speaking.textContent="🔊 सुनें";
+ speaking=null;
+}
+function speak(btn,text){
+ if(!("speechSynthesis" in window)){alert("इस ब्राउज़र में आवाज़ की सुविधा नहीं है।");return}
+ const same=speaking===btn;
+ stopSpeak();
+ if(same)return;
+ speaking=btn;btn.textContent="⏹ रोकें";
+ const parts=text.match(/[^।.?!]{1,180}[।.?!]?/g)||[text];
+ const lang=/[\u0900-\u097F]/.test(text)?"hi-IN":"en-IN";
+ parts.forEach((t,i)=>{
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang=lang;
+  if(i===parts.length-1)u.onend=()=>{if(speaking===btn)stopSpeak()};
+  speechSynthesis.speak(u);
+ });
+}
+const articleBox=a=>el("div",{className:"box"},link(a.title,a.url),el("p",{textContent:a.summary||""}),
+ el("button",{className:"gray",textContent:"🔊 सुनें",onclick:e=>speak(e.currentTarget,a.title+"। "+(a.full||a.summary||""))}));
 function renderArticles(root,items){root.replaceChildren(...items.map(articleBox))}
 document.body.append(el("script",{src:"https://researchcrimeawareness.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=19&callback=bloggerCallback",onerror:()=>{$("blog").textContent="Blogger लेख लोड नहीं हुए।"}}));
 
@@ -333,6 +375,13 @@ $("q").oninput=()=>{
  $("results").replaceChildren(el("div",{className:"cards"},...found),...posts);
  if(!found.length&&!posts.length)$("results").textContent="कुछ नहीं मिला।";
 };
+
+/* Language */
+function googleTranslateElementInit(){
+ new google.translate.TranslateElement({pageLanguage:"hi",includedLanguages:"hi,en,bn,mr,gu,pa,ta,te,kn,ml,or,ur"},"lang");
+}
+document.body.append(el("script",{src:"https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"}));
+addEventListener("pagehide",()=>window.speechSynthesis?.cancel());
 
 /* Start */
 try{
