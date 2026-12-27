@@ -479,5 +479,27 @@ function blogLabels(data){
  document.body.append(el("script",{src:BLOG+"/feeds/"+type+"/default?alt=json-in-script&max-results="+max+"&callback="+callback}));
 });
 </script>
+ <style>
+#rows .row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+#rows button{flex:0 0 140px;height:190px;scroll-snap-align:start;border:1px solid #333;border-radius:8px;background:linear-gradient(160deg,#8b0f1e,#191c3a 60%,#000);color:#fff;font:800 16px/1.4 Mukta,sans-serif;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:12px;text-align:left;cursor:pointer}
+#rows button span{font-size:38px}
+</style>
+<script>
+(()=>{
+const about=i=>{const d=document.querySelectorAll("#about details")[i];if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"center"})}};
+const search=()=>{$("search").classList.remove("hidden");$("search").scrollIntoView();$("q").focus()};
+const rows={
+ "देखें":[["🔴","Live",playLive],["▶️","वीडियो",()=>go("latest")],["🎞️","प्लेलिस्ट",()=>go("playlists")],["🎙️","पॉडकास्ट",()=>go("podcast")]],
+ "पढ़ें और खोजें":[["📰","लेख",()=>go("articles")],["🔍","खोज",search],["💬","टिप्पणियाँ",()=>go("publicComments")],["🤝","कम्युनिटी",()=>go("community")]],
+ "IRA को जानें":[["🏛️","हमारा परिचय",()=>about(0)],["🎯","मिशन",()=>about(1)],["👁️","विज़न",()=>about(2)],["📜","नियम और शर्तें",()=>about(3)],["✉️","संपर्क",()=>about(6)]]
+};
+const box=el("div",{id:"rows"});
+for(const [title,items] of Object.entries(rows)){
+ box.append(el("section",{},el("h2",{textContent:title}),
+  el("div",{className:"row"},...items.map(([icon,name,onclick])=>el("button",{onclick},el("span",{textContent:icon}),name)))));
+}
+document.querySelector("main").prepend(box);
+})();
+                                                                                                                               </script>
 </body>
 </html>
