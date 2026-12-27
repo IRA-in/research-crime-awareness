@@ -501,5 +501,29 @@ for(const [title,items] of Object.entries(rows)){
 document.querySelector("main").prepend(box);
 })();
                                                                                                                                </script>
+<style>
+html.light{color-scheme:light;--bg:#f7f5fb;--panel:#ffffff;--line:#ddd5ea;--ink:#17102b;--mute:#5c5274}
+html.light .top,html.light #tabs{background:#fff}
+html.light .card,html.light .box,html.light .tiles button,html.light .hero{background:#fff;color:var(--ink)}
+html.light #billboard{color:#fff}
+html.light #billboard .gray{color:#fff;border-color:#fff}
+html.light .logo small{color:#5c5274!important}
+</style>
+<script>
+(()=>{
+const b=document.createElement("button");
+b.className="gray";
+b.setAttribute("aria-label","Dark या Light mode");
+const set=light=>{
+ document.documentElement.classList.toggle("light",light);
+ b.textContent=light?"🌙":"☀️";
+ try{localStorage.setItem("theme",light?"light":"dark")}catch(e){}
+};
+b.onclick=()=>set(!document.documentElement.classList.contains("light"));
+document.getElementById("authBtn").before(b," ");
+let saved;try{saved=localStorage.getItem("theme")}catch(e){}
+set(saved==="light");
+})();
+</script>
 </body>
 </html>
