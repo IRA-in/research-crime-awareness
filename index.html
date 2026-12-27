@@ -525,5 +525,48 @@ let saved;try{saved=localStorage.getItem("theme")}catch(e){}
 set(saved==="light");
 })();
 </script>
+ <style>
+#nav{display:flex}
+#sheet{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--ink);overflow-y:auto;padding:16px}
+#sheet button,#sheet a{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:600 16px Mukta,sans-serif;text-decoration:none;cursor:pointer}
+</style>
+<script>
+(()=>{
+const sheet=el("div",{id:"sheet",className:"hidden"});
+document.body.append(sheet);
+const close=()=>sheet.classList.add("hidden");
+const item=(text,fn)=>el("button",{textContent:text,onclick:()=>{close();fn()}});
+const open=(title,items)=>{
+ sheet.replaceChildren(el("button",{textContent:"✕ बंद करें",onclick:close}),el("h2",{textContent:title}),...items);
+ sheet.classList.remove("hidden");
+};
+const home=()=>scrollTo({top:0,behavior:"smooth"});
+const search=()=>{$("search").classList.remove("hidden");$("search").scrollIntoView();$("q").focus()};
+const auth_=wantSignup=>{
+ $("authPanel").classList.remove("hidden");
+ if(signup!==wantSignup)$("mode").click();
+ go("authPanel");
+};
+const admin=()=>{const d=$("admin").querySelector("details");if(d)d.open=true;go("admin")};
+const account=()=>open("प्रोफ़ाइल / अकाउंट",user?[
+ el("p",{textContent:user.email+(isAdmin?" (Admin)":"")}),
+ ...(isAdmin?[item("🛠️ Admin Panel",admin)]:[]),
+ item("🚪 Logout",()=>auth.signOut())
+]:[
+ item("🔑 Login",()=>auth_(false)),
+ item("📝 नया अकाउंट (Signup)",()=>auth_(true)),
+ item("🛡️ Admin Login",()=>auth_(false))
+]);
+const page=(name,slug)=>el("a",{textContent:name,href:"https://researchcrimeawareness.blogspot.com/p/"+slug+".html",target:"_blank",rel:"noopener"});
+const menu=()=>open("मेनू",[
+ item("🏠 होम",home),item("🔴 Live",playLive),item("▶️ वीडियो",()=>go("playlists")),item("📰 लेख",()=>go("articles")),
+ item("🎙️ पॉडकास्ट",()=>go("podcast")),item("🤝 कम्युनिटी",()=>go("community")),item("💬 टिप्पणियाँ",()=>go("publicComments")),item("🔍 खोज",search),
+ page("About Us","about-us"),page("Mission & Vision","mission-vision"),page("Contact Us","contact-us"),page("Disclaimer","disclaimer"),page("Privacy Policy","privacy-policy"),
+ item("👤 प्रोफ़ाइल / अकाउंट",account)
+]);
+$("nav").replaceChildren(...[["होम",home],["🔴 Live",playLive],["वीडियो",()=>go("playlists")],["लेख",()=>go("articles")],["पॉडकास्ट",()=>go("podcast")],["कम्युनिटी",()=>go("community")],["☰ मेनू",menu],["👤 अकाउंट",account]]
+ .map(([t,f])=>el("button",{textContent:t,onclick:f})));
+})();
+</script>
 </body>
 </html>
