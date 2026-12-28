@@ -571,5 +571,137 @@ $("nav").replaceChildren(...[["होम",home],["🔴 Live",playLive],["वी�
  <style>
 #nav button:nth-child(n+9){display:none}
  </style>
+<style>
+#admin:not(.show){display:none!important}
+#authStatus,#nav button:nth-child(8){display:none}
+#authBtn{font-size:0}
+#authBtn::after{content:"👤 अकाउंट";font-size:14px}
+</style>
+<script>
+(()=>{
+const panel=document.getElementById("admin");
+const x=document.createElement("button");
+x.className="gray";
+x.textContent="✕ Admin Panel बंद करें";
+x.onclick=()=>panel.classList.remove("show");
+panel.prepend(x);
+document.addEventListener("click",e=>{
+ const t=e.target.textContent||"";
+ if(e.target.tagName==="BUTTON"&&t.includes("Admin Panel")&&e.target!==x)panel.classList.add("show");
+},true);
+document.getElementById("authBtn").onclick=()=>document.querySelectorAll("#nav button")[7].click();
+})();
+</script>
+ <style>
+#nav button:nth-child(2){font-size:0}
+#nav button:nth-child(2)::before{content:"●";color:#ff1f2f;font-size:16px;animation:blink 1s infinite}
+#nav button:nth-child(2)::after{content:" Live";font-size:14px}
+@keyframes blink{50%{opacity:.15}}
+#nav button.report{display:inline-block!important}
+#report{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;padding:16px}
+#report label{display:block;margin:10px 0}
+#report video{width:100%;max-height:50vh;background:#000}
+#report input[type=checkbox]{width:auto;margin-right:8px}
+</style>
+<script>
+(()=>{
+const b=$("nav").children;
+if(b[2])b[2].textContent="IRA SERIES";
+if(b[3])b[3].textContent="IRA INSIGHT";
+
+const box=el("div",{id:"report",className:"hidden"});
+const video=el("video",{controls:true,className:"hidden",playsInline:true});
+const title=el("input",{placeholder:"रिपोर्ट का शीर्षक"});
+const checked=el("input",{type:"checkbox"});
+let file=null;
+const picker=(text,capture)=>{
+ const i=el("input",{type:"file",accept:"video/*"});
+ if(capture)i.setAttribute("capture","environment");
+ i.onchange=()=>{
+  if(!i.files[0])return;
+  file=i.files[0];
+  URL.revokeObjectURL(video.src);
+  video.src=URL.createObjectURL(file);
+  video.classList.remove("hidden");
+ };
+ return el("label",{},text,i);
+};
+const send=el("button",{className:"red",textContent:"समीक्षा के लिए भेजें",onclick:async()=>{
+ if(!file||!title.value.trim()||!checked.checked){alert("वीडियो, शीर्षक और तथ्य-जाँच वाला निशान ज़रूरी है।");return}
+ const data={files:[file],title:title.value.trim(),text:"IRA रिपोर्ट: "+title.value.trim()+" | crimeresearch996@gmail.com"};
+ if(navigator.canShare?.(data)){try{await navigator.share(data)}catch(e){}}
+ else alert("यह वीडियो crimeresearch996@gmail.com पर ईमेल से भेजें।");
+}});
+box.append(
+ el("button",{className:"gray",textContent:"✕ बंद करें",onclick:()=>{video.pause();box.classList.add("hidden")}}),
+ el("h2",{textContent:"Record a Report"}),
+ picker("🎥 वीडियो रिकॉर्ड करें",true),picker("📁 फ़ोन से वीडियो चुनें",false),
+ video,title,
+ el("label",{},checked,"मैंने तथ्य जाँच लिए हैं और किसी की निजी जानकारी नहीं दिखाई है।"),
+ send);
+document.body.append(box);
+$("nav").append(el("button",{className:"report",textContent:"🎥 रिपोर्ट",onclick:()=>box.classList.remove("hidden")}));
+
+/* Shorts row */
+yt("playlistItems",{part:"snippet",playlistId:"UUSH"+CHANNEL_ID.slice(2),maxResults:15}).then(d=>{
+ const cards=d.items.map(i=>videoCard({id:i.snippet.resourceId.videoId,title:i.snippet.title,image:i.snippet.thumbnails.medium?.url}));
+ $("playlists").before(el("section",{},el("h2",{textContent:"Shorts"}),el("div",{className:"cards",style:"display:flex;overflow-x:auto"},...cards)));
+}).catch(e=>console.log(e));
+})();
+                        </script>
+ <script>
+(()=>{
+const box=document.getElementById("report");
+if(!box)return;
+const video=box.querySelector("video");
+const topic=el("input",{placeholder:"विषय"});
+const what=el("textarea",{placeholder:"क्या हुआ?"});
+const where=el("input",{placeholder:"कब और कहाँ?"});
+const proof=el("input",{placeholder:"सबूत या स्रोत"});
+const script=el("textarea",{placeholder:"स्क्रिप्ट (आप बदल सकते हैं)",rows:8});
+const caption=el("textarea",{placeholder:"शीर्षक और कैप्शन"});
+const make=el("button",{className:"red",textContent:"📝 स्क्रिप्ट बनाएँ",onclick:()=>{
+ const t=topic.value.trim(),w=what.value.trim();
+ if(!t||!w){alert("विषय और घटना लिखें।");return}
+ script.value=["नमस्कार, आप देख रहे हैं IRA।","आज का विषय है: "+t+"।",where.value.trim()&&"समय और स्थान: "+where.value.trim()+"।",w,proof.value.trim()&&"स्रोत: "+proof.value.trim()+"।","जब तक जाँच पूरी न हो, इन बातों को अंतिम निष्कर्ष न मानें।"].filter(Boolean).join("\n");
+ caption.value=t+" | IRA रिपोर्ट\n"+w.slice(0,150)+"\n#IRA #CrimeAwareness";
+}});
+const listen=el("button",{className:"gray",textContent:"🔊 सुनें",onclick:e=>speak(e.currentTarget,script.value)});
+const out=el("div");
+const burn=el("button",{className:"red",textContent:"🎬 सबटाइटल जोड़कर वीडियो बनाएँ",onclick:async()=>{
+ if(!video.src||!script.value.trim()){alert("पहले वीडियो चुनें और स्क्रिप्ट लिखें।");return}
+ if(!window.MediaRecorder||!video.captureStream){alert("यह ब्राउज़र वीडियो बनाने में सक्षम नहीं है।");return}
+ burn.disabled=true;out.textContent="वीडियो बन रहा है, स्क्रीन खुली रखें...";
+ try{
+  const canvas=document.createElement("canvas"),c=canvas.getContext("2d");
+  video.currentTime=0;
+  await video.play();
+  canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+  const words=script.value.trim().split(/\s+/),lines=[];
+  for(let i=0;i<words.length;i+=6)lines.push(words.slice(i,i+6).join(" "));
+  const stream=canvas.captureStream(30);
+  video.captureStream().getAudioTracks().forEach(t=>stream.addTrack(t));
+  const rec=new MediaRecorder(stream),data=[];
+  rec.ondataavailable=e=>data.push(e.data);
+  rec.onstop=()=>{
+   const url=URL.createObjectURL(new Blob(data,{type:rec.mimeType}));
+   out.replaceChildren(el("a",{className:"box",textContent:"⬇️ वीडियो डाउनलोड करें",href:url,download:"ira-report."+(rec.mimeType.includes("mp4")?"mp4":"webm")}));
+   burn.disabled=false;
+  };
+  const draw=()=>{
+   c.drawImage(video,0,0,canvas.width,canvas.height);
+   const i=Math.min(lines.length-1,Math.floor(video.currentTime/(video.duration||1)*lines.length));
+   const size=Math.round(canvas.width/22);
+   c.font="bold "+size+"px Mukta,sans-serif";c.textAlign="center";
+   c.fillStyle="rgba(0,0,0,.65)";c.fillRect(0,canvas.height-size*3,canvas.width,size*2);
+   c.fillStyle="#fff";c.fillText(lines[i]||"",canvas.width/2,canvas.height-size*1.6,canvas.width-20);
+   if(!video.ended&&!video.paused)requestAnimationFrame(draw);else if(rec.state!=="inactive")rec.stop();
+  };
+  rec.start();draw();
+ }catch(e){out.textContent="वीडियो नहीं बना: "+e.message;burn.disabled=false}
+}});
+box.append(el("h2",{textContent:"स्टूडियो"}),topic,what,where,proof,make,script,listen,caption,burn,out);
+})();
+</script>
 </body>
 </html>
